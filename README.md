@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://mayank.sitelytc.com">
-<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:0b1515,35:172a25,70:344c3a,100:91ad45&text=MAYANK%20THAKUR&fontColor=F5F4ED&fontSize=52&fontAlignY=38&desc=SOFTWARE%20ENGINEER%20%20%7C%20%20FOUNDER%20%20%7C%20%20TECHNICAL%20LEAD&descAlignY=58&descSize=14&animation=fadeIn" width="100%" alt="Mayank Thakur — Software Engineer, Founder, Technical Lead"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:0b1515,35:172a25,70:344c3a,100:91ad45&text=MAYANK%20THAKUR&fontColor=F5F4ED&fontSize=52&fontAlignY=38&desc=FULL-STACK%20DEVELOPER&descAlignY=58&descSize=14&animation=fadeIn" width="100%" alt="Full-Stack Developer — Mayank Thakur"/>
 </a>
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=20&duration=2600&pause=850&color=91AD45&center=true&vCenter=true&width=760&lines=I+build+digital+things+that+move+business.;Engineering+%E2%80%A2+Products+%E2%80%A2+Practical+AI.;From+first+idea+to+production+delivery." alt="Animated headline"/>
+<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=20&duration=2600&pause=850&color=91AD45&center=true&vCenter=true&width=760&lines=I+build+digital+things+that+move+business.;Full-Stack+Development+%E2%80%A2+E-commerce+%E2%80%A2+Production+Delivery.;From+first+idea+to+production+delivery." alt="Animated headline"/>
 
 <br/><br/>
 
@@ -25,7 +25,7 @@
 
 ## ✳ The builder behind the build
 
-I’m a hands-on software engineer and founder working at the intersection of **software engineering, product thinking and digital operations**. I turn business problems into useful digital experiences, dependable workflows and practical systems.
+I’m a **Full-Stack Developer** building web applications, e-commerce experiences and digital products. My confirmed stack includes Next.js, Node.js, WordPress, Shopify, Supabase PostgreSQL, Firebase Firestore, Render, Vercel and Resend. I combine hands-on development with project delivery and team coordination through Sitelytc Digital Media.
 
 <table>
 <tr>
@@ -34,7 +34,7 @@ I’m a hands-on software engineer and founder working at the intersection of **
 **FOUNDER MODE**
 
 - Sitelytc Digital Media — digital delivery & engineering
-- Kritvia — SaaS, productised systems & practical AI
+- Kritvia — SaaS and productised systems
 - Hands-on coding, product direction and delivery ownership
 - Team coordination across developers, designers and clients
 
@@ -45,29 +45,26 @@ I’m a hands-on software engineer and founder working at the intersection of **
 
 - Full-stack web applications
 - E-commerce and operational systems
-- AI-assisted workflows and automation
+- Backend integrations and database-driven applications
 - Product UX, technical delivery and process design
 
 </td>
 </tr>
 </table>
 
-## ⚡ Stack & toolkit
+## ⚡ Verified stack & toolkit
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,nodejs,php,wordpress,shopify,supabase,postgres,git,github&perline=6" alt="Technology stack"/>
+<img src="https://skillicons.dev/icons?i=nextjs,nodejs,wordpress,shopify,supabase,postgres,firebase,vercel&perline=6" alt="Technology stack"/>
 
 <br/><br/>
 
-<img src="https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI API"/>
-<img src="https://img.shields.io/badge/Claude_API-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude API"/>
-<img src="https://img.shields.io/badge/Zapier-FF4A00?style=for-the-badge&logo=zapier&logoColor=white" alt="Zapier"/>
-<img src="https://img.shields.io/badge/WhatsApp_Business_API-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Business API"/>
+**Core stack:** Next.js · Node.js · WordPress · Shopify · Supabase PostgreSQL · Firebase Firestore · Render · Vercel · Resend
 
 </div>
 
-## 🚀 Selected work — ideas shipped into the world
+## 🚀 Selected work — websites, commerce & digital products
 
 | PROJECT | WHAT IT DOES | LIVE EXPERIENCE |
 |:--|:--|:--:|
