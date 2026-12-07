@@ -11,7 +11,9 @@ const projects = [
  {name:'Global Corporate Tour',type:'Corporate travel',desc:'Custom backend dashboard and digital workflows; Sitelytc reports around 30% less tour-management time.',tags:'Dashboard · Workflow · Web development',url:'https://globalcorporatetour.com/'},
  {name:'Lexi-OS',type:'EdTech · SaaS',desc:'Multi-board learning platform concept with curriculum navigation, adaptive quizzes and school-level insight.',tags:'Next.js · Supabase · Learning',url:'https://www.sitelytc.com/work'},
  {name:'Kundali OS',type:'Decision intelligence',desc:'Structured personal intelligence workspace translating complex Vedic chart systems into practical daily workflows.',tags:'Product design · Data · AI',url:'https://www.sitelytc.com/work'},
- {name:'Sitelytc Digital',type:'Digital studio · Founder-led',desc:'Founder-led digital delivery studio connecting web engineering, creative execution and business operations.',tags:'Web engineering · Delivery · Leadership',url:'https://sitelytc.com/'}
+ {name:'Sitelytc Digital',type:'Digital studio · Founder-led',desc:'Founder-led digital delivery studio connecting web engineering, creative execution and business operations.',tags:'Web engineering · Delivery · Leadership',url:'https://sitelytc.com/'},
+ {name:'Dealzook',type:'E-commerce · Marketplace',desc:'Digital shopping and marketplace experience.',tags:'E-commerce · Web development',url:'https://dealzook-web.vercel.app/'},
+ {name:'Ozuna Tortilla Factory',type:'Food · Brand website',desc:'Brand and product website for a tortilla manufacturer.',tags:'Brand website · Web development',url:'https://ozunatortillafactory.com/'}
 ];
 const jobs = [
  {date:'SEP 2021 — PRESENT',company:'Sitelytc Digital Media',role:'Director / Operations Lead',points:['Own end-to-end delivery and operational responsibility for web and digital projects.','Design and enforce workflows, SOPs and documentation standards to reduce execution errors and rework.','Act as the accountability point between clients, designers, developers and external vendors.','Manage scope, delivery priorities, quality and client communication; develop retainer-based engagements.']},
