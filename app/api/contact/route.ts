@@ -14,7 +14,7 @@ const clean = (value: unknown, max: number) =>
 
 function isRateLimited(key: string) {
   const now = Date.now();
-  for (const [entry, value] of attempts) {
+  for (const [entry, value] of Array.from(attempts.entries())) {
     if (value.resetAt <= now) attempts.delete(entry);
   }
   const current = attempts.get(key);
