@@ -12,6 +12,7 @@ const projects = [
  {name:'Lexi-OS',type:'EdTech · SaaS',desc:'Multi-board learning platform concept with curriculum navigation, adaptive quizzes and school-level insight.',tags:'Next.js · Supabase · Learning',url:'https://www.sitelytc.com/work'},
  {name:'Kundali OS',type:'Decision intelligence',desc:'Structured personal intelligence workspace translating complex Vedic chart systems into practical daily workflows.',tags:'Product design · Data · AI',url:'https://www.sitelytc.com/work'},
  {name:'Sitelytc Digital',type:'Digital studio · Founder-led',desc:'Founder-led digital delivery studio connecting web engineering, creative execution and business operations.',tags:'Web engineering · Delivery · Leadership',url:'https://sitelytc.com/'},
+ {name:'Kovu The Tiger',type:'Interactive digital experience',desc:'Interactive brand and storytelling website for Kovu the Tiger.',tags:'Web experience · Storytelling',url:'https://shakti-the-tiger.vercel.app/'},
  {name:'Dealzook',type:'E-commerce · Marketplace',desc:'Digital shopping and marketplace experience.',tags:'E-commerce · Web development',url:'https://dealzook-web.vercel.app/'},
  {name:'Ozuna Tortilla Factory',type:'Food · Brand website',desc:'Brand and product website for a tortilla manufacturer.',tags:'Brand website · Web development',url:'https://ozunatortillafactory.com/'}
 ];
