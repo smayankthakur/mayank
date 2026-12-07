@@ -6,7 +6,7 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=20&duration=2600&pause=850&color=91AD45&center=true&vCenter=true&width=760&lines=I+build+digital+things+that+move+business.;Engineering+%E2%80%A2+Products+%E2%80%A2+Practical+AI.;From+first+idea+to+production+delivery." alt="Animated headline"/>
+<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=20&duration=2600&pause=850&color=91AD45&center=true&vCenter=true&width=760&lines=I+build+digital+things+that+move+business.;Full-Stack+Development+%E2%80%A2+E-commerce+%E2%80%A2+Production+Delivery.;From+first+idea+to+production+delivery." alt="Animated headline"/>
 
 <br/><br/>
 
@@ -34,7 +34,7 @@ I’m a **Full-Stack Developer** building web applications, e-commerce experienc
 **FOUNDER MODE**
 
 - Sitelytc Digital Media — digital delivery & engineering
-- Kritvia — SaaS, productised systems & practical AI
+- Kritvia — SaaS and productised systems
 - Hands-on coding, product direction and delivery ownership
 - Team coordination across developers, designers and clients
 
@@ -45,7 +45,7 @@ I’m a **Full-Stack Developer** building web applications, e-commerce experienc
 
 - Full-stack web applications
 - E-commerce and operational systems
-- AI-assisted workflows and automation
+- Backend integrations and database-driven applications
 - Product UX, technical delivery and process design
 
 </td>
@@ -60,10 +60,7 @@ I’m a **Full-Stack Developer** building web applications, e-commerce experienc
 
 <br/><br/>
 
-<img src="https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI API"/>
-<img src="https://img.shields.io/badge/Claude_API-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude API"/>
-<img src="https://img.shields.io/badge/Zapier-FF4A00?style=for-the-badge&logo=zapier&logoColor=white" alt="Zapier"/>
-<img src="https://img.shields.io/badge/WhatsApp_Business_API-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Business API"/>
+**Core stack:** Next.js · Node.js · WordPress · Shopify · Supabase PostgreSQL · Firebase Firestore · Render · Vercel · Resend
 
 </div>
 

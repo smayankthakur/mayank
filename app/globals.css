@@ -770,3 +770,48 @@ html{scroll-padding-top:88px}
   html{scroll-behavior:auto!important}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Portfolio V5 — engineering delivery steps */
+.delivery-steps{
+  display:grid;
+  gap:15px;
+  width:100%;
+  margin:24px 0;
+}
+.delivery-steps article{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:13px 14px;
+  border:1px solid #d8efc51c;
+  border-radius:10px;
+  background:linear-gradient(120deg,#ffffff0b,#ffffff03);
+}
+.delivery-steps article>span{
+  flex:0 0 30px;
+  color:#b8e879;
+  font:700 11px var(--mono);
+  letter-spacing:.08em;
+  padding-top:2px;
+}
+.delivery-steps article b{
+  display:block;
+  color:#e8f1e2;
+  font-size:13px;
+  line-height:1.4;
+}
+.delivery-steps article p{
+  margin:5px 0 0;
+  color:#a9b9a4;
+  font-size:11px;
+  line-height:1.6;
+}
+.delivery-panel .github-contribution-heading,
+.delivery-panel .github-contribution-foot{position:relative;z-index:1}
+@media(max-width:650px){
+  .delivery-steps{gap:10px;margin:18px 0}
+  .delivery-steps article{padding:11px 10px;gap:10px}
+  .delivery-steps article b{font-size:12px}
+  .delivery-steps article p{font-size:10px}
+}

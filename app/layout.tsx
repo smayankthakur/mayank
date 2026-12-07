@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteUrl,
     siteName: 'Full-Stack Developer | Mayank Thakur',
-    title: 'Mayank Thakur | Senior Software Engineer & Technical Lead',
+    title: 'Full-Stack Developer | Mayank Thakur',
     description: 'Full-stack web development, e-commerce, backend integrations and production delivery.',
   },
   twitter: {
