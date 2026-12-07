@@ -759,3 +759,14 @@
   .studio::after,.skill-icon{animation:none!important;opacity:1}
   .skill-icon,.skill-tooltip{transition:none}
 }
+
+
+/* Portfolio V4: accessible interaction states and reduced-motion support */
+html{scroll-padding-top:88px}
+:focus-visible{outline:2px solid #a8cf70;outline-offset:4px}
+.project-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border:1px solid #91ad4555;border-radius:999px;color:#a9c77b;font:8px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.contact-privacy-note{max-width:620px;margin:12px 0 0;color:#a5afa5;font-size:11px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
