@@ -171,3 +171,52 @@
 .github-contribution-foot{font-size:8px}
 @media(max-width:900px){.studio-copy{width:54%}.studio-visual{padding:28px 24px}.github-contribution-panel{left:24px;width:37%;padding:14px 12px}.github-chart-link{margin:14px 0 10px}}
 @media(max-width:650px){.studio{height:auto;min-height:860px;display:flex;flex-direction:column;align-items:stretch;padding:0 0 45px}.studio-visual{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:38px 19px 18px;min-height:0}.skill-cloud{width:100%;margin:0}.github-contribution-panel{position:relative;left:auto;top:auto;transform:none;width:100%;margin:0;padding:14px 13px}.github-chart-link img{min-height:70px}.studio-copy{width:100%;margin:0 auto;position:relative;padding-top:15px}.studio-copy h2{margin-top:35px}}
+
+
+/* GitHub activity: left-side feature panel with restrained live-style motion */
+.github-contribution-panel{
+  animation:githubPanelEnter .95s cubic-bezier(.2,.7,.2,1) both,githubPanelGlow 6s ease-in-out 1s infinite;
+  transform:translateY(-50%);
+  overflow:hidden;
+}
+.github-contribution-panel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(115deg,transparent 18%,#b8e8790b 46%,#d9f6b51c 50%,#b8e87908 54%,transparent 78%);
+  background-size:220% 100%;
+  animation:githubPanelSweep 8s ease-in-out 1.2s infinite;
+}
+.github-contribution-heading,.github-chart-link,.github-contribution-foot{position:relative;z-index:1}
+.github-chart-link{position:relative}
+.github-chart-link img{
+  transform-origin:center;
+  animation:githubHeatmapBreathe 5.5s ease-in-out 1s infinite;
+  will-change:filter,opacity;
+}
+.github-chart-link:hover img{animation-play-state:paused}
+@keyframes githubPanelEnter{
+  from{opacity:0;filter:blur(5px)}
+  to{opacity:1;filter:blur(0)}
+}
+@keyframes githubPanelGlow{
+  0%,100%{box-shadow:0 22px 70px #0006,0 0 0 1px #d9efb30a}
+  50%{box-shadow:0 25px 78px #0007,0 0 26px #a9d66a18}
+}
+@keyframes githubPanelSweep{
+  0%,62%,100%{background-position:130% 0}
+  78%{background-position:-30% 0}
+}
+@keyframes githubHeatmapBreathe{
+  0%,100%{filter:brightness(1.04) saturate(.9);opacity:.92}
+  50%{filter:brightness(1.22) saturate(1.12);opacity:1}
+}
+@media(max-width:650px){
+  .github-contribution-panel{animation:githubPanelEnter .8s ease-out both}
+  .github-chart-link img{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .github-contribution-panel,.github-contribution-panel::before,.github-chart-link img{animation:none!important}
+}
