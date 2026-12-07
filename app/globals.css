@@ -157,3 +157,17 @@
 @keyframes contributionReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.github-contribution-panel{margin-top:19px;padding:12px 11px}.github-contribution-heading{font-size:7px}.github-contribution-foot{font-size:6px;letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){.github-contribution-panel{animation:none}.github-chart-link img{transition:none}}
+
+
+/* Founder Mode: contribution activity anchored on the left */
+.studio{display:flex;align-items:center}
+.studio-visual{display:flex;align-items:center;justify-content:flex-end;padding:34px clamp(24px,5vw,76px)}
+.studio-copy{width:50%;margin-left:auto;margin-right:0}
+.skill-cloud{width:min(100%,520px);margin-left:auto;margin-right:0}
+.github-contribution-panel{position:absolute;left:clamp(22px,5vw,76px);top:50%;transform:translateY(-50%);width:min(39%,430px);margin:0;padding:19px 18px 15px;z-index:4;background:linear-gradient(145deg,#101d19f2,#172720ed);border-color:#dce8d355;box-shadow:0 22px 70px #0006}
+.github-contribution-heading{font-size:9px}
+.github-chart-link{margin:20px 0 15px}
+.github-chart-link img{min-height:85px}
+.github-contribution-foot{font-size:8px}
+@media(max-width:900px){.studio-copy{width:54%}.studio-visual{padding:28px 24px}.github-contribution-panel{left:24px;width:37%;padding:14px 12px}.github-chart-link{margin:14px 0 10px}}
+@media(max-width:650px){.studio{height:auto;min-height:860px;display:flex;flex-direction:column;align-items:stretch;padding:0 0 45px}.studio-visual{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:38px 19px 18px;min-height:0}.skill-cloud{width:100%;margin:0}.github-contribution-panel{position:relative;left:auto;top:auto;transform:none;width:100%;margin:0;padding:14px 13px}.github-chart-link img{min-height:70px}.studio-copy{width:100%;margin:0 auto;position:relative;padding-top:15px}.studio-copy h2{margin-top:35px}}
