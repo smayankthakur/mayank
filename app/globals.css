@@ -114,3 +114,16 @@
 .hero-actions .cv-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #242a22;background:transparent;color:#242a22;padding:14px 19px;min-height:46px;font-weight:700;transition:background .25s,color .25s,transform .25s}
 .hero-actions .cv-download:hover{background:#242a22;color:#fff;transform:translateY(-3px)}
 .hero-actions .cv-download:focus-visible{outline:3px solid #91ad45;outline-offset:4px}
+
+/* Founder-mode SVG artwork and project destinations */
+.studio-visual{position:relative;isolation:isolate;overflow:hidden}
+.studio-illustration{position:absolute;z-index:2;width:min(100%,520px);height:auto;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 12px 30px #0002);animation:studioFloat 7s ease-in-out infinite}
+.studio-illustration path,.studio-illustration circle{vector-effect:non-scaling-stroke}
+.studio-illustration circle:nth-of-type(1){transform-origin:260px 210px;animation:studioSpin 24s linear infinite}
+@keyframes studioFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes studioSpin{to{transform:rotate(360deg)}}
+.project-card{position:relative}
+.project-view-link{display:inline-flex;margin-top:22px;padding:10px 0;border-top:1px solid currentColor;color:inherit;font:600 10px var(--mono);letter-spacing:.12em;text-decoration:none;opacity:.78;transition:opacity .2s,letter-spacing .2s}
+.project-view-link:hover{opacity:1;letter-spacing:.18em}
+.project-arrow{display:grid;place-items:center;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.studio-illustration,.studio-illustration circle:nth-of-type(1){animation:none}.project-view-link{transition:none}}
