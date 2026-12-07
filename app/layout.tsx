@@ -1,9 +1,9 @@
 import './globals.css';
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: 'Mayank Thakur | Software Engineer & Technical Lead',
-  description: 'Hands-on software engineer, founder and technical delivery lead specialising in web applications, e-commerce and AI automation.'
+ title: 'Mayank Thakur | Software Engineer, Founder & Technical Lead',
+ description: 'Mayank Thakur — software engineer, founder and technical delivery lead working across web engineering, e-commerce, digital products and AI automation.'
 };
-export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
-  return <html lang="en"><body>{children}</body></html>;
+export default function RootLayout({children}:{children:React.ReactNode}) {
+ return <html lang="en"><body>{children}</body></html>;
 }
