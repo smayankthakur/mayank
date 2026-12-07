@@ -143,3 +143,17 @@
 @keyframes skillCloudFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:650px){.studio-visual{padding:24px 18px}.skill-cloud{padding:22px 15px 18px}.skill-icon-grid{gap:15px 7px;margin:20px 0}.skill-icon svg{width:42px;height:42px}.skill-icon{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.skill-cloud{animation:none}.skill-icon svg{transition:none}}
+
+
+/* Live GitHub contribution heatmap in Founder Mode */
+.github-contribution-panel{margin-top:24px;padding:15px 16px 12px;border:1px solid #dce8d333;border-radius:12px;background:#0814119c;box-shadow:0 12px 35px #0003;animation:contributionReveal .8s .2s both}
+.github-contribution-heading,.github-contribution-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font:8px var(--mono);letter-spacing:.13em;color:#c7d5b8}
+.github-contribution-heading a{color:#d9e9c8;text-decoration:none;white-space:nowrap;transition:color .2s,letter-spacing .2s}
+.github-contribution-heading a:hover{color:var(--lime);letter-spacing:.17em}
+.github-chart-link{display:block;margin:13px 0 10px;overflow:hidden}
+.github-chart-link img{display:block;width:100%;height:auto;min-height:58px;object-fit:contain;filter:brightness(1.08) saturate(.88);transition:filter .25s,transform .25s}
+.github-chart-link:hover img{filter:brightness(1.22) saturate(1.1);transform:scale(1.015)}
+.github-contribution-foot{font-size:7px;letter-spacing:.09em;color:#92a18f}
+@keyframes contributionReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.github-contribution-panel{margin-top:19px;padding:12px 11px}.github-contribution-heading{font-size:7px}.github-contribution-foot{font-size:6px;letter-spacing:.04em}}
+@media(prefers-reduced-motion:reduce){.github-contribution-panel{animation:none}.github-chart-link img{transition:none}}
