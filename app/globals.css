@@ -530,3 +530,45 @@
   .skill-icon svg{width:34px;height:34px}
   .github-contribution-panel{order:3;width:100%;max-width:none;margin:0}
 }
+
+
+/* Founder Mode: clean two-panel showcase after removing the promotional copy */
+@media(min-width:651px){
+  .studio{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    min-height:500px;
+    padding:52px clamp(28px,5vw,76px);
+    column-gap:clamp(22px,3vw,46px);
+    row-gap:0;
+  }
+  .studio-visual{
+    grid-column:1;
+    grid-row:1;
+    min-height:360px;
+    height:100%;
+    align-items:center;
+    justify-content:center;
+  }
+  .skill-cloud{max-width:560px;padding:26px 24px 20px}
+  .skill-icon-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-rows:repeat(3,auto);
+    gap:17px 12px;
+    margin:22px 0;
+  }
+  .skill-icon{font-size:9px;gap:7px}
+  .skill-icon svg{width:45px;height:45px}
+  .github-contribution-panel{
+    grid-column:2;
+    grid-row:1;
+    min-height:360px;
+    align-self:stretch;
+    justify-content:center;
+  }
+}
+@media(max-width:650px){
+  .studio{gap:22px}
+  .studio-visual{order:1}
+  .github-contribution-panel{order:2}
+}
