@@ -127,3 +127,19 @@
 .project-view-link:hover{opacity:1;letter-spacing:.18em}
 .project-arrow{display:grid;place-items:center;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.studio-illustration,.studio-illustration circle:nth-of-type(1){animation:none}.project-view-link{transition:none}}
+
+
+/* Founder-mode skill icon cloud */
+.studio-visual{display:grid;place-items:center;padding:34px}
+.skill-cloud{position:relative;z-index:3;width:min(100%,560px);padding:28px 26px 22px;border:1px solid #dce8d333;border-radius:22px;background:linear-gradient(145deg,#172720d9,#101b20e8);box-shadow:0 28px 90px #0005;backdrop-filter:blur(14px);animation:skillCloudFloat 7s ease-in-out infinite}
+.skill-cloud-heading,.skill-cloud-foot{font:9px var(--mono);letter-spacing:.2em;color:#c7d5b8;text-align:center}
+.skill-icon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;margin:25px 0}
+.skill-icon{display:flex;flex-direction:column;align-items:center;gap:8px;color:#e8eee5;font:9px var(--mono);letter-spacing:.03em;text-align:center}
+.skill-icon svg{width:48px;height:48px;overflow:visible;transition:transform .3s ease,filter .3s ease}
+.skill-icon-ring{fill:#ffffff08;stroke:#d7e4cf55;stroke-width:1.2}
+.skill-glyph{font:700 14px Arial,sans-serif;fill:#dce8d3}
+.skill-glyph.react{font-size:23px;fill:#72d8f4}.skill-glyph.next{font-size:20px;fill:#fff}.skill-glyph.ts,.skill-glyph.js{font-size:14px;fill:#9fc6f2}.skill-glyph.node{font-size:24px;fill:#8bc77a}.skill-glyph.php{font-size:11px;fill:#aab4e8}.skill-glyph.wp{font-size:23px;fill:#b8d7e8}.skill-glyph.shop{font-size:22px;fill:#a8d18a}.skill-glyph.supabase{font-size:23px;fill:#78d7ae}.skill-glyph.ai{font-size:24px;fill:#e8e8e8}.skill-glyph.claude{font-size:23px;fill:#e4b99a}.skill-glyph.zap{font-size:24px;fill:#f3d16e}
+.skill-icon:hover svg{transform:translateY(-5px) scale(1.08);filter:drop-shadow(0 7px 12px #c7d5b855)}
+@keyframes skillCloudFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:650px){.studio-visual{padding:24px 18px}.skill-cloud{padding:22px 15px 18px}.skill-icon-grid{gap:15px 7px;margin:20px 0}.skill-icon svg{width:42px;height:42px}.skill-icon{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.skill-cloud{animation:none}.skill-icon svg{transition:none}}
