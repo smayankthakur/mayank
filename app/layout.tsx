@@ -6,22 +6,22 @@ const siteUrl = 'https://mayank.sitelytc.com';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Mayank Thakur | Senior Software Engineer & Technical Lead',
+    default: 'Full-Stack Developer | Mayank Thakur',
     template: '%s | Mayank Thakur',
   },
-  description: 'Mayank Thakur is a Senior Software Engineer, Technical Lead and founder building production-ready web applications, digital products and business systems.',
+  description: 'Mayank Thakur is a Full-Stack Developer building web applications, e-commerce platforms and digital products with Next.js, Node.js, WordPress, Shopify, Supabase PostgreSQL and Firebase Firestore.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: siteUrl,
-    siteName: 'Mayank Thakur — Engineering & Technical Leadership',
+    siteName: 'Full-Stack Developer | Mayank Thakur',
     title: 'Mayank Thakur | Senior Software Engineer & Technical Lead',
-    description: 'Production-ready web applications, digital products and business systems built with engineering and delivery ownership.',
+    description: 'Full-stack web development, e-commerce, backend integrations and production delivery.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Mayank Thakur | Senior Software Engineer & Technical Lead',
-    description: 'Software engineering, technical leadership and founder-led product delivery.',
+    description: 'Full-stack development with Next.js, Node.js, WordPress, Shopify and production delivery.',
   },
   robots: { index: true, follow: true },
 };

@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://mayank.sitelytc.com">
-<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:0b1515,35:172a25,70:344c3a,100:91ad45&text=MAYANK%20THAKUR&fontColor=F5F4ED&fontSize=52&fontAlignY=38&desc=SOFTWARE%20ENGINEER%20%20%7C%20%20FOUNDER%20%20%7C%20%20TECHNICAL%20LEAD&descAlignY=58&descSize=14&animation=fadeIn" width="100%" alt="Mayank Thakur — Software Engineer, Founder, Technical Lead"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:0b1515,35:172a25,70:344c3a,100:91ad45&text=MAYANK%20THAKUR&fontColor=F5F4ED&fontSize=52&fontAlignY=38&desc=FULL-STACK%20DEVELOPER&descAlignY=58&descSize=14&animation=fadeIn" width="100%" alt="Full-Stack Developer — Mayank Thakur"/>
 </a>
 
 <br/>
@@ -25,7 +25,7 @@
 
 ## ✳ The builder behind the build
 
-I’m a hands-on software engineer and founder working at the intersection of **software engineering, product thinking and digital operations**. I turn business problems into useful digital experiences, dependable workflows and practical systems.
+I’m a **Full-Stack Developer** building web applications, e-commerce experiences and digital products. My confirmed stack includes Next.js, Node.js, WordPress, Shopify, Supabase PostgreSQL, Firebase Firestore, Render, Vercel and Resend. I combine hands-on development with project delivery and team coordination through Sitelytc Digital Media.
 
 <table>
 <tr>
@@ -52,11 +52,11 @@ I’m a hands-on software engineer and founder working at the intersection of **
 </tr>
 </table>
 
-## ⚡ Stack & toolkit
+## ⚡ Verified stack & toolkit
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,nodejs,php,wordpress,shopify,supabase,postgres,git,github&perline=6" alt="Technology stack"/>
+<img src="https://skillicons.dev/icons?i=nextjs,nodejs,wordpress,shopify,supabase,postgres,firebase,vercel&perline=6" alt="Technology stack"/>
 
 <br/><br/>
 
@@ -67,7 +67,7 @@ I’m a hands-on software engineer and founder working at the intersection of **
 
 </div>
 
-## 🚀 Selected work — ideas shipped into the world
+## 🚀 Selected work — websites, commerce & digital products
 
 | PROJECT | WHAT IT DOES | LIVE EXPERIENCE |
 |:--|:--|:--:|
