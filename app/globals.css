@@ -220,3 +220,19 @@
 @media(prefers-reduced-motion:reduce){
   .github-contribution-panel,.github-contribution-panel::before,.github-chart-link img{animation:none!important}
 }
+
+
+/* Founder Mode: GitHub activity follows the founder copy on the right */
+.studio{height:auto;min-height:550px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(250px,.78fr);align-items:center;gap:clamp(20px,3vw,42px);padding:54px clamp(28px,5vw,76px)}
+.studio-visual{position:relative;inset:auto;min-width:0;width:100%;height:100%;min-height:430px;display:flex;align-items:center;justify-content:center;padding:24px 0;background:none}
+.studio-glow{right:0;top:0;width:100%;height:100%;opacity:.5}
+.studio-orbit{right:-20%;top:30%;width:120%;opacity:.5}
+.skill-cloud{width:100%;max-width:390px;margin:0;padding:24px 18px}
+.studio-copy{width:100%;max-width:none;margin:0;padding:0;position:relative}
+.studio-copy h2{font-size:clamp(38px,4vw,62px);margin:28px 0 18px}
+.github-contribution-panel{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:390px;align-self:center;margin:0;padding:20px 17px;animation:githubPanelEnter .95s cubic-bezier(.2,.7,.2,1) both,githubPanelGlow 6s ease-in-out 1s infinite}
+.github-chart-link{margin:20px 0 15px}
+.github-chart-link img{min-height:90px}
+@media(max-width:1050px){.studio{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;padding:48px 34px}.studio-visual{grid-column:1;grid-row:1;min-height:390px}.studio-copy{grid-column:2;grid-row:1}.github-contribution-panel{grid-column:2;grid-row:2;justify-self:stretch;max-width:none;margin-top:8px}.studio{align-items:center}.studio-copy h2{font-size:clamp(38px,5vw,58px)}}
+@media(max-width:650px){.studio{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:36px 19px 44px;min-height:0}.studio-visual{width:100%;min-height:0;padding:10px 0;order:1}.skill-cloud{max-width:none}.studio-copy{order:2;padding:0 0 4px}.studio-copy h2{font-size:48px;margin:28px 0 18px}.github-contribution-panel{order:3;width:100%;max-width:none;margin:0;padding:15px 13px}.github-chart-link img{min-height:70px}}
+@media(prefers-reduced-motion:reduce){.github-contribution-panel,.github-contribution-panel::before,.github-chart-link img{animation:none!important}}
