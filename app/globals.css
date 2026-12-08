@@ -951,3 +951,254 @@ html,body,main{width:100%;max-width:100%;overflow-x:clip}
  .hero h1{font-size:27px}.job-card-top{align-items:flex-start}.job-company-mark{width:72px;height:32px}.job-card-top>small{font-size:6px}
  .floating-whatsapp span{display:none}.floating-whatsapp{width:52px;height:52px;padding:0}
 }
+
+
+/* Portfolio V6 — explicit flexbox proportions and top-right company logo labels */
+@media(min-width:1051px){
+  .studio{
+    display:flex;
+    flex-flow:row nowrap;
+    align-items:stretch;
+    gap:clamp(16px,2vw,30px);
+  }
+  .studio-copy{
+    flex:4 1 0;
+    width:auto;
+    min-width:0;
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .studio-visual{
+    flex:2 1 0;
+    width:auto;
+    min-width:0;
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .github-contribution-panel.github-activity-panel{
+    flex:4 1 0;
+    width:auto;
+    min-width:0;
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .contact-layout{
+    display:flex;
+    flex-flow:row nowrap;
+    align-items:stretch;
+    gap:clamp(22px,3vw,44px);
+  }
+  .contact-grid{
+    order:1;
+    flex:1 1 0;
+    width:0;
+    min-width:0;
+    align-self:stretch;
+  }
+  .portfolio-contact-form{
+    order:2;
+    flex:1 1 0;
+    width:0;
+    min-width:0;
+    max-width:none;
+  }
+}
+.job-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.job-card-top>small{
+  order:1;
+  min-width:0;
+  white-space:normal;
+  text-align:left;
+}
+.job-company-mark{
+  order:2;
+  margin-left:auto;
+  width:88px;
+  height:38px;
+  flex:0 0 88px;
+  border-radius:7px;
+  box-shadow:0 3px 12px #18210f0c;
+}
+.job-company-mark>span{
+  font-size:11px;
+}
+.job-company-mark img{
+  padding:5px 7px;
+}
+@media(min-width:701px) and (max-width:1050px){
+  .studio{
+    display:flex;
+    flex-flow:row wrap;
+    align-items:stretch;
+    gap:20px;
+  }
+  .studio-copy{
+    flex:1 1 100%;
+    width:100%;
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .studio-visual{
+    flex:1 1 calc(50% - 10px);
+    width:auto;
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .github-contribution-panel.github-activity-panel{
+    flex:1 1 calc(50% - 10px);
+    width:auto;
+    grid-column:auto;
+    grid-row:auto;
+  }
+  .contact-layout{
+    display:flex;
+    flex-flow:column nowrap;
+    gap:20px;
+  }
+  .contact-grid,.portfolio-contact-form{
+    width:100%;
+    flex:1 1 auto;
+  }
+}
+@media(max-width:700px){
+  .studio{
+    display:flex;
+    flex-flow:column nowrap;
+    gap:22px;
+  }
+  .studio-copy,.studio-visual,.github-contribution-panel.github-activity-panel{
+    width:100%;
+    flex:0 0 auto;
+  }
+  .contact-layout{
+    display:flex;
+    flex-flow:column nowrap;
+    gap:18px;
+  }
+  .contact-grid,.portfolio-contact-form{
+    width:100%;
+    flex:0 0 auto;
+  }
+  .job-company-mark{
+    width:78px;
+    height:34px;
+    flex-basis:78px;
+  }
+}
+
+
+/* Portfolio V7 — animated contact statement and balanced 50/50 flex layout */
+footer .contact-layout{
+  display:flex;
+  flex-flow:row nowrap;
+  align-items:stretch;
+  gap:clamp(22px,3vw,44px);
+  width:100%;
+}
+footer .contact-intro,
+footer .portfolio-contact-form{
+  flex:1 1 0;
+  width:50%;
+  min-width:0;
+  max-width:none;
+}
+footer .contact-intro{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:26px;
+  padding:clamp(18px,2.4vw,34px) 0;
+}
+footer .contact-heading-wrap{max-width:650px}
+footer .contact-overline{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:var(--lime);
+  font:9px var(--mono);
+  letter-spacing:.16em;
+}
+footer .contact-overline::before{
+  content:"";
+  width:22px;height:1px;background:var(--lime);
+}
+footer .contact-heading-wrap h2{
+  margin:18px 0 20px;
+  max-width:100%;
+  font-size:clamp(42px,5.2vw,76px);
+  line-height:.98;
+  letter-spacing:-.075em;
+}
+footer .contact-heading-wrap h2 em{
+  display:inline-block;
+  color:var(--lime);
+  font-style:italic;
+  text-shadow:0 0 28px #b8e87926;
+  animation:contactPhraseIn .65s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes contactPhraseIn{
+  from{opacity:0;transform:translateY(14px);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+footer .contact-heading-wrap>p{
+  max-width:440px;
+  margin:0;
+  color:#b7c1b5;
+  font-size:clamp(12px,1vw,14px);
+  line-height:1.85;
+}
+footer .contact-intro .contact-grid{
+  display:flex;
+  flex-flow:row wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px 18px;
+  width:100%;
+  min-height:0;
+  padding:18px 0 0;
+  border-top:1px solid #dce8d326;
+}
+footer .contact-intro .contact-grid a,
+footer .contact-intro .contact-grid .contact-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  width:auto;
+  max-width:100%;
+  padding:8px 0;
+  color:#e3e8df;
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+footer .contact-intro .contact-grid a:hover{color:var(--lime)}
+footer .portfolio-contact-form{
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(20px,2.6vw,38px);
+  border:1px solid #dce8d32b;
+  border-radius:14px;
+  background:linear-gradient(145deg,#ffffff0a,#ffffff03);
+  box-shadow:0 18px 55px #0002,inset 0 1px #ffffff08;
+}
+@media(max-width:900px){
+  footer .contact-layout{gap:22px}
+  footer .contact-heading-wrap h2{font-size:clamp(38px,6vw,58px)}
+  footer .contact-intro .contact-grid{gap:6px 14px}
+}
+@media(max-width:700px){
+  footer .contact-layout{flex-direction:column;gap:22px}
+  footer .contact-intro,footer .portfolio-contact-form{width:100%;flex:0 0 auto}
+  footer .contact-intro{gap:22px;padding:8px 0}
+  footer .contact-heading-wrap h2{font-size:clamp(40px,11vw,58px)}
+  footer .portfolio-contact-form{padding:20px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  footer .contact-heading-wrap h2 em{animation:none}
+}
