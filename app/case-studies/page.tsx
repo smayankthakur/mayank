@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/case-studies' },
   openGraph: {
     title: 'Selected Case Studies | Mayank Thakur',
-    description: 'The problem, systems and delivery behind selected digital projects.',
+    description: 'Selected digital projects by Mayank Thakur, including the work delivered and tools used.',
     url: 'https://mayank.sitelytc.com/case-studies',
     type: 'website',
   },
@@ -116,7 +116,7 @@ export default function CaseStudiesPage() {
     <section className="case-page-hero">
       <span className="case-page-eyebrow">MAYANK THAKUR · FULL-STACK DEVELOPER</span>
       <h1>From the problem<br/>to the <em>working system.</em></h1>
-      <p>Three projects. Three different challenges. A closer look at the decisions, workflows and application systems behind the delivery.</p>
+      <p>Three projects. Three different challenges. A closer look at the context, work delivered and tools used.</p>
       <div className="case-page-meta"><span>01 — CLIENT OPERATIONS</span><span>02 — COMMERCE ENGINEERING</span><span>03 — PRODUCT BUILDING</span></div>
     </section>
     {cases.map((item)=> <section className="case-detail" id={item.id} key={item.id}>
@@ -133,8 +133,7 @@ export default function CaseStudiesPage() {
         <article><span>THE CHALLENGE</span><p>{item.challenge}</p></article>
       </div>
       <div className="case-detail-work"><div><span>WHAT I WORKED ON</span><h3>Turning the requirements<br/>into a usable system.</h3></div><ul>{item.work.map((point)=><li key={point}>{point}</li>)}</ul></div>
-      <div className="case-detail-architecture"><div><span>HOW IT FITS TOGETHER</span><h3>Workflow & architecture</h3></div><Architecture items={item.architecture}/></div>
-      <div className="case-detail-bottom"><div><span>TOOLS & TECHNOLOGIES</span><div className="case-tech-tags">{item.stack.map(tag=><b key={tag}>{tag}</b>)}</div></div><div className="case-outcome"><span>DELIVERY / OUTCOME</span><p>{item.outcome}</p></div></div>
+      <div className="case-detail-stack"><span>TOOLS & TECHNOLOGIES</span><div className="case-tech-tags">{item.stack.map(tag=><b key={tag}>{tag}</b>)}</div></div>
     </section>)}
     <section className="case-page-cta"><span>HAVE A PROJECT IN MIND?</span><h2>Let’s build something<br/><em>that works.</em></h2><a href="/#contact">START A CONVERSATION ↗</a></section>
     <footer className="case-page-footer"><a href="/">M. T. / MAYANK THAKUR</a><span>NEW DELHI · INDIA</span><a href="/Mayank_Thakur_Technical_Lead_CV.pdf" download>DOWNLOAD CV ↓</a></footer>
