@@ -865,3 +865,89 @@ html{scroll-padding-top:88px}
   .skill-logo-wrap img{width:21px;height:21px}
   .delivery-panel{order:3;width:100%;max-width:none;margin:0;padding:16px 13px}
 }
+
+
+/* Portfolio V5 refinement — full-width layout, experience marks, activity and contact */
+html,body,main{width:100%;max-width:100%;overflow-x:clip}
+.section-wrap,.header-inner{width:min(1600px,calc(100% - clamp(32px,5vw,104px)))}
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(18px,3vw,42px)}
+.hero-copy{min-width:0}
+.hero h1{font-size:clamp(36px,5.5vw,82px);line-height:1.02}
+.hero-title-line{display:inline-block;white-space:nowrap}
+.hero h1 em.hero-title-line{font-style:italic}
+.ticker{max-width:100%}
+.job-card{min-width:0}
+.job-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.job-card-top>small{flex:0 0 auto;text-align:right;font-size:8px;white-space:nowrap}
+.job-company-mark{position:relative;display:grid;place-items:center;flex:0 0 auto;width:104px;height:42px;overflow:hidden;border:1px solid #e1e2d9;border-radius:8px;background:#fff;padding:5px 9px}
+.job-company-mark>span{display:grid;place-items:center;width:100%;height:100%;border-radius:5px;background:#edf0e7;color:#5d7138;font:700 12px var(--mono);letter-spacing:.08em}
+.job-company-mark img{position:absolute;inset:0;width:100%;height:100%;padding:6px 8px;object-fit:contain;background:#fff}
+.job-card h3{margin:17px 0 5px;overflow-wrap:anywhere}
+.studio{
+  width:100%;max-width:1600px;min-height:0;height:auto;margin:0 auto;display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(190px,1fr) minmax(0,2fr);
+  align-items:stretch;gap:clamp(16px,2vw,30px);padding:clamp(30px,4vw,62px) clamp(24px,5vw,80px);overflow:hidden;
+}
+.studio-copy{grid-column:1;grid-row:1;width:100%;min-width:0;max-width:none;margin:0;padding:12px 0;align-self:center}
+.studio-copy h2{font-size:clamp(38px,4.2vw,66px);line-height:1.02;margin:26px 0 18px}
+.studio-copy p{max-width:590px;font-size:13px;line-height:1.85}
+.studio-copy .skill-cloud-foot{font-size:8px;line-height:1.7;letter-spacing:.1em}
+.studio-visual{grid-column:2;grid-row:1;position:relative;inset:auto;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;padding:0;background:none;overflow:visible}
+.skill-cloud{width:100%;max-width:none;min-width:0;margin:0;padding:20px 10px 16px;border-radius:16px}
+.skill-cloud-heading,.skill-cloud-foot{font-size:7px;letter-spacing:.1em;line-height:1.6}
+.skill-cloud-heading{gap:4px}.skill-cloud-heading span{font-size:6px}
+.skill-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px 4px;margin:15px 0}
+.skill-icon{min-width:0;padding:7px 2px;gap:6px;font-size:7px}
+.skill-logo-wrap{width:38px;height:38px;border-radius:10px}.skill-logo-wrap img{width:21px;height:21px}
+.skill-tooltip{width:160px;font-size:9px}
+.github-contribution-panel.github-activity-panel{position:relative;inset:auto;grid-column:3;grid-row:1;width:100%;max-width:none;min-width:0;min-height:0;margin:0;padding:clamp(18px,2.2vw,30px);align-self:stretch;display:flex;flex-direction:column;justify-content:center;transform:none;overflow:hidden}
+.github-activity-user{display:flex;align-items:center;gap:12px;margin:22px 0 12px;min-width:0}
+.github-activity-avatar{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #b8e87966;border-radius:50%;background:#b8e87917;color:#d9f0c2;font:700 12px var(--mono)}
+.github-activity-user>span:last-child{display:grid;gap:4px;min-width:0}
+.github-activity-user b{color:#e4efdd;font:600 13px var(--display)}
+.github-activity-user small{color:#9eb297;font:8px var(--mono);letter-spacing:.04em;line-height:1.5}
+.github-activity-panel .github-chart-link{width:100%;min-width:0;margin:16px 0;overflow:hidden;border:1px solid #d8efc51c;border-radius:10px;background:#07100d;padding:12px}
+.github-activity-panel .github-chart-link img{display:block;width:100%;height:auto;min-width:0;min-height:0;object-fit:contain;filter:brightness(1.18) saturate(1.08)}
+.github-activity-panel .github-contribution-foot{font-size:7px;letter-spacing:.06em;flex-wrap:wrap}
+.contact-layout{width:100%;min-width:0;gap:clamp(20px,3.5vw,48px)}
+.contact-grid{display:flex;flex-direction:row!important;align-items:center;align-content:flex-start;justify-content:flex-start;flex-wrap:wrap;gap:8px 18px;width:100%;min-width:0;min-height:0;padding:20px}
+.contact-grid a,.contact-grid .contact-primary{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;width:auto;max-width:100%;min-width:0;padding:10px 0;margin:0;border:0;background:transparent;color:#e3e8df;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.contact-grid .contact-primary{background:transparent;color:var(--lime);font-weight:700}
+.contact-grid a:hover,.contact-grid .contact-primary:hover{color:var(--lime);border:0}
+.contact-grid svg,.contact-grid img{display:block;flex:0 0 17px;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;object-fit:contain}
+.portfolio-contact-form{min-width:0}.contact-privacy-note{max-width:100%}.form-submit-row{min-width:0}.form-submit-row span{max-width:100%}
+.floating-whatsapp{position:fixed;z-index:80;right:clamp(16px,2.5vw,34px);bottom:clamp(16px,2.5vw,30px);display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 18px;border:1px solid #ffffff55;border-radius:999px;background:#1fbd5a;color:#fff;box-shadow:0 10px 32px #061b0e55,0 0 0 5px #1fbd5a20;font:700 11px var(--sans);letter-spacing:.02em;transition:transform .2s,box-shadow .2s,background .2s}
+.floating-whatsapp:hover{transform:translateY(-4px);background:#17a94d;box-shadow:0 14px 36px #061b0e66,0 0 0 7px #1fbd5a25}
+.floating-whatsapp img{display:block;width:23px;height:23px;object-fit:contain}
+.floating-whatsapp:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:1050px) and (min-width:701px){
+ .hero{grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr)}.hero h1{font-size:clamp(36px,5.2vw,58px)}
+ .studio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:40px 30px}
+ .studio-copy{grid-column:1 / -1;grid-row:1;padding:0 0 8px}.studio-copy h2{font-size:clamp(42px,5vw,58px);margin:18px 0 12px}
+ .studio-visual{grid-column:1;grid-row:2}.skill-cloud{max-width:280px;padding:22px 16px}
+ .skill-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.skill-logo-wrap{width:42px;height:42px}.skill-name{font-size:8px}
+ .github-contribution-panel.github-activity-panel{grid-column:2;grid-row:2;padding:20px}
+ .contact-layout{grid-template-columns:minmax(0,1fr);gap:20px}.contact-grid,.portfolio-contact-form{grid-column:1;grid-row:auto}
+}
+@media(max-width:700px){
+ .section-wrap,.header-inner{width:calc(100% - 32px)}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:108px;padding-bottom:58px;gap:18px}
+ .hero h1{font-size:clamp(28px,8.2vw,52px);line-height:1.06;letter-spacing:-.09em}.hero-title-line{white-space:nowrap}
+ .hero-art{width:100%;max-width:100%;height:390px;min-width:0}.portrait{max-width:78%;height:345px}
+ .job-card{padding:22px 19px}.job-company-mark{width:88px;height:36px;padding:4px 7px}.job-card-top>small{font-size:7px;letter-spacing:.04em}
+ .studio{display:flex;flex-direction:column;align-items:stretch;gap:22px;width:100%;min-height:0;padding:34px 16px 40px}
+ .studio-copy{order:1;width:100%;padding:0}.studio-copy h2{font-size:48px;margin:20px 0 14px}
+ .studio-visual{order:2;width:100%;min-height:0;padding:0}.skill-cloud{width:100%;max-width:none;padding:20px 14px}
+ .skill-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}.skill-icon{font-size:8px}
+ .skill-logo-wrap{width:42px;height:42px}.skill-logo-wrap img{width:23px;height:23px}
+ .github-contribution-panel.github-activity-panel{order:3;width:100%;max-width:none;margin:0;padding:17px 14px}
+ .github-activity-panel .github-chart-link{padding:9px}
+ .contact-layout{grid-template-columns:minmax(0,1fr);gap:18px}.contact-grid,.portfolio-contact-form{grid-column:1;grid-row:auto}
+ .contact-grid{padding:16px 12px;gap:4px 14px}.contact-grid a,.contact-grid .contact-primary{font-size:10px;padding:8px 0}
+ .portfolio-contact-form{padding:18px 14px}.form-row{grid-template-columns:1fr}
+ .floating-whatsapp{right:14px;bottom:14px;min-height:50px;padding:0 15px}
+}
+@media(max-width:370px){
+ .hero h1{font-size:27px}.job-card-top{align-items:flex-start}.job-company-mark{width:72px;height:32px}.job-card-top>small{font-size:6px}
+ .floating-whatsapp span{display:none}.floating-whatsapp{width:52px;height:52px;padding:0}
+}
