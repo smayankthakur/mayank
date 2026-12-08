@@ -100,7 +100,7 @@ const cases = [
     stack: ['Next.js 14', 'React', 'Zustand', 'Framer Motion', 'Tailwind CSS', 'Local storage'],
     outcome: 'The current public repository documents a working desktop-style learning OS prototype with three integrated apps. It is presented as a product in development, not as a completed commercial launch.',
     image: '',
-    repo: 'https://github.com/Smayankthakur/LexiOS',
+    repo: undefined,
     imageAlt: '',
     imageNote: 'A current product screenshot is not present in the public repository yet. The panel below is a labelled interface map, not a screenshot.',
     live: 'https://github.com/Smayankthakur/LexiOS',
