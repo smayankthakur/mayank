@@ -99,10 +99,9 @@ const cases = [
     stack: ['Next.js 14', 'React', 'Zustand', 'Framer Motion', 'Tailwind CSS', 'Local storage'],
     outcome: 'The current public repository documents a working desktop-style learning OS prototype with three integrated apps. It is presented as a product in development, not as a completed commercial launch.',
     image: '',
-    repo: undefined,
     imageAlt: '',
     imageNote: 'A current product screenshot is not present in the public repository yet. The panel below is a labelled interface map, not a screenshot.',
-    live: 'https://github.com/Smayankthakur/LexiOS',
+    live: '',
     repo: 'https://github.com/Smayankthakur/LexiOS',
   },
 ];
@@ -123,7 +122,7 @@ export default function CaseStudiesPage() {
     {cases.map((item)=> <section className="case-detail" id={item.id} key={item.id}>
       <div className="case-detail-top"><span>{item.number} / {item.label}</span><span>{item.period}</span></div>
       <div className="case-detail-grid">
-        <div className="case-detail-intro"><h2>{item.title}</h2><p className="case-detail-summary">{item.summary}</p><div className="case-detail-role"><small>ROLE</small><b>{item.role}</b></div><div className="case-detail-links"><a href={item.live} target="_blank" rel="noreferrer">OPEN PROJECT ↗</a>{item.repo&&<a href={item.repo} target="_blank" rel="noreferrer">SOURCE REPOSITORY ↗</a>}</div></div>
+        <div className="case-detail-intro"><h2>{item.title}</h2><p className="case-detail-summary">{item.summary}</p><div className="case-detail-role"><small>ROLE</small><b>{item.role}</b></div><div className="case-detail-links">{item.live && <a href={item.live} target="_blank" rel="noreferrer">OPEN PROJECT ↗</a>}{item.repo&&<a href={item.repo} target="_blank" rel="noreferrer">SOURCE REPOSITORY ↗</a>}</div></div>
         <div className="case-detail-media">
           {item.image ? <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async"/> : <div className="lexi-case-map"><div className="lexi-case-sidebar"><b>LEXI OS</b><span>HOME</span><span>THE LIBRARY</span><span>LINGUISTIC TERMINAL</span><span>FOCUS PAD</span></div><div className="lexi-case-screen"><div className="lexi-case-top"><i/><i/><i/></div><h3>Learning workspace</h3><p>Open a tool. Focus on one learning task.</p><div className="lexi-case-windows"><b>THE LIBRARY</b><b>LINGUISTIC TERMINAL</b><b>FOCUS PAD</b></div></div></div>}
           <small>{item.imageNote}</small>
