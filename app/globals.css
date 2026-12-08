@@ -1451,3 +1451,89 @@ footer p,
 .client-strip-monogram{display:none}
 @media(max-width:900px){.client-strip-logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.client-strip-heading{align-items:flex-start;flex-direction:column}.client-strip-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.client-strip-logo{justify-content:flex-start}.client-strip-logo img{max-width:50px}.client-strip-logo b{font-size:9px}}
+
+
+/* V8 readability and conversion refinement */
+.hero-intro,.split p:not(.large),.section-heading>p,.job-card li,.project-card p,
+.case-study-copy p,.expertise-grid p,.journey-intro,.roadmap-milestone p,
+.studio-copy p{
+  font-size:16px!important;
+  line-height:1.85!important;
+}
+.split p:not(.large),.section-heading>p,.job-card li,.project-card p,
+.expertise-grid p,.journey-intro,.roadmap-milestone p{color:#4b554a!important}
+.job-card>small,.project-top,.expertise-grid article>span,.timeline-row>span{color:#596451!important}
+.job-card>b,.timeline-row b{color:#526b2d!important}
+.job-card h3,.project-card h3,.expertise-grid h3,.timeline-row h3{color:#20291f}
+.case-study-copy p{color:#e2e9df!important;font-size:16px!important;line-height:1.8!important}
+.case-study-type{color:#c6e77b!important}
+.case-study-tags span{color:#e0e9dc;border-color:#ffffff35}
+.case-study-link{font-size:11px;color:#d0f17f}
+.client-strip{
+  background:#f1f0e9;
+  border-top:1px solid #d3d6c9;
+  border-bottom:1px solid #d3d6c9;
+  padding-top:30px;padding-bottom:42px;
+}
+.client-strip-heading{color:#465c2b;font-size:11px}
+.client-strip-heading small{color:#596451;font-size:10px}
+.client-strip-logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.client-strip-logo{
+  min-height:86px;justify-content:flex-start;padding:14px 16px;
+  border:1px solid #d2d7ca;background:#fff;border-radius:8px;
+  box-shadow:0 5px 18px #1b28100b;
+}
+.client-strip-logo img{
+  display:block;flex:0 0 58px;width:58px;height:48px;max-width:58px;max-height:48px;
+  object-fit:contain;filter:none;opacity:1;background:#fff;border-radius:5px;padding:3px;
+}
+.client-strip-logo b{font-size:13px;color:#253025;line-height:1.45}
+.client-strip-monogram{
+  display:inline-flex;flex:0 0 42px;width:42px;height:42px;align-items:center;justify-content:center;
+  border-radius:7px;background:#eaf0df;color:#435b25;font:700 12px var(--mono);
+}
+.job-company-mark{display:flex!important;align-items:center;justify-content:center;gap:5px;min-width:52px;min-height:42px;padding:5px 8px;background:#fff;border:1px solid #d9ded2;border-radius:7px}
+.job-company-mark img{display:block!important;max-width:48px;max-height:32px;width:auto;height:auto;object-fit:contain;filter:none;opacity:1}
+.job-company-mark>span{display:inline-flex;align-items:center;justify-content:center;color:#41592b;font:700 10px var(--mono)}
+.contact-heading-wrap>p{
+  max-width:560px;color:#e4ebe2!important;font-size:17px!important;line-height:1.85!important;
+}
+.contact-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 8px}
+.contact-cta-row a{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:48px;padding:13px 16px;border-radius:5px;text-decoration:none;
+  font:600 10px var(--mono);letter-spacing:.04em;transition:transform .2s,background .2s,border-color .2s;
+}
+.contact-cta-row a:hover{transform:translateY(-2px)}
+.contact-cta-primary{background:var(--lime);border:1px solid var(--lime);color:#172014}
+.contact-cta-primary:hover{background:#d0ed82}
+.contact-cta-secondary{background:#ffffff0b;border:1px solid #ffffff55;color:#f0f4ed}
+.contact-cta-secondary:hover{border-color:var(--lime);color:var(--lime)}
+.contact-grid a,.contact-grid .contact-primary{font-size:13px!important;color:#f0f4ed!important}
+.contact-grid a:hover{color:var(--lime)!important}
+.contact-grid .contact-primary{color:var(--lime)!important}
+.portfolio-contact-form label{font-size:12px!important;color:#e6ece3!important}
+.portfolio-contact-form input,.portfolio-contact-form textarea{font-size:15px!important;line-height:1.65!important;color:#fff!important}
+.portfolio-contact-form input::placeholder,.portfolio-contact-form textarea::placeholder{color:#aeb9ac!important;opacity:1}
+.contact-privacy-note{font-size:12px!important;line-height:1.7!important;color:#c2cec0!important}
+.case-page-hero>p,.case-detail-summary,.case-detail-columns article p,.case-detail-work li{
+  color:#e1e9df!important;font-size:16px!important;line-height:1.85!important;
+}
+.case-detail-columns article>span,.case-detail-work>div>span,.case-detail-stack>span{font-size:11px!important;color:#d1f184!important}
+.case-detail-stack{padding-top:30px;border-top:1px solid #dce8d326}
+.case-tech-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.case-tech-tags b{font-size:11px!important;color:#eef3e9!important;border-color:#ffffff45!important;padding:8px 11px}
+.case-detail-role small{font-size:11px!important;color:#d1f184!important}
+.case-detail-media>small{font-size:12px!important;line-height:1.7!important;color:#e0e8dc!important}
+.case-page-cta>a{font-size:11px!important;color:#d5f28e!important}
+@media(max-width:900px){
+ .client-strip-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .client-strip-logos{grid-template-columns:1fr}
+ .client-strip-logo{min-height:76px}
+ .contact-cta-row{flex-direction:column;align-items:stretch}
+ .contact-cta-row a{width:100%}
+ .hero-intro,.split p:not(.large),.section-heading>p,.job-card li,.project-card p,
+ .case-study-copy p,.expertise-grid p,.journey-intro,.roadmap-milestone p{font-size:15px!important}
+}
