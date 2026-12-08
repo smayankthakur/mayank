@@ -1202,3 +1202,41 @@ footer .portfolio-contact-form{
 @media(prefers-reduced-motion:reduce){
   footer .contact-heading-wrap h2 em{animation:none}
 }
+
+/* Global readability pass — portfolio body copy */
+p{
+  font-size:clamp(13.5px,1.05vw,15px)!important;
+  line-height:1.85!important;
+  letter-spacing:0!important;
+  color:#465047!important;
+  max-width:68ch;
+}
+.hero-intro,.split p,.section-heading>p,.project-card p,
+.studio-copy p,.timeline-row p,.expertise-grid p,
+footer p,.contact-heading-wrap>p{
+  font-size:clamp(13.5px,1.05vw,15px)!important;
+  line-height:1.85!important;
+}
+.hero-intro,.split p,.section-heading>p,.project-card p,
+.timeline-row p,.expertise-grid p{
+  color:#465047!important;
+}
+.split p.large{font-size:clamp(16px,1.3vw,18px)!important;line-height:1.8!important;color:#303a31!important}
+.studio-copy p,footer p,.contact-heading-wrap>p{
+  color:#d1dbd0!important;
+}
+.job-card ul,.job-card li{
+  color:#4b554a!important;
+  font-size:13px!important;
+  line-height:1.8!important;
+}
+.expertise-grid p{font-family:var(--sans)!important}
+@media(max-width:650px){
+  p,.hero-intro,.split p,.section-heading>p,.project-card p,
+  .studio-copy p,.timeline-row p,.expertise-grid p,footer p,
+  .contact-heading-wrap>p{
+    font-size:13.5px!important;
+    line-height:1.8!important;
+  }
+  .split p.large{font-size:16px!important;line-height:1.75!important}
+}
