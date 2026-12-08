@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteUrl,
     siteName: 'Full-Stack Developer | Mayank Thakur',
-    images: ['/opengraph-image'],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Mayank Thakur — Full-Stack Developer & Product Builder' }],
     title: 'Full-Stack Developer | Mayank Thakur',
     description: 'Full-stack web development, e-commerce, backend integrations and production delivery.',
   },
