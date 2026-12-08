@@ -1240,3 +1240,64 @@ footer p,.contact-heading-wrap>p{
   }
   .split p.large{font-size:16px!important;line-height:1.75!important}
 }
+
+
+/* Readability refinement V2 — comfortable 16–17px body typography */
+p,
+.hero-intro,
+.split p,
+.section-heading>p,
+.project-card p,
+.studio-copy p,
+.timeline-row p,
+.expertise-grid p,
+footer p,
+.contact-heading-wrap>p{
+  font-size:clamp(16px,1.12vw,17px)!important;
+  line-height:1.9!important;
+  letter-spacing:0!important;
+  max-width:68ch;
+}
+.hero-intro,
+.split p,
+.section-heading>p,
+.project-card p,
+.timeline-row p,
+.expertise-grid p{
+  color:#374239!important;
+}
+.split p.large{
+  font-size:clamp(17px,1.3vw,19px)!important;
+  line-height:1.9!important;
+  color:#29352c!important;
+}
+.studio-copy p,
+footer p,
+.contact-heading-wrap>p{
+  color:#dce5dc!important;
+}
+.job-card ul,
+.job-card li{
+  color:#3f4b40!important;
+  font-size:15.5px!important;
+  line-height:1.85!important;
+}
+.expertise-grid p{font-family:var(--sans)!important}
+@media(max-width:900px){
+  p,.hero-intro,.split p,.section-heading>p,.project-card p,
+  .studio-copy p,.timeline-row p,.expertise-grid p,footer p,
+  .contact-heading-wrap>p{
+    font-size:16px!important;
+    line-height:1.9!important;
+  }
+}
+@media(max-width:650px){
+  p,.hero-intro,.split p,.section-heading>p,.project-card p,
+  .studio-copy p,.timeline-row p,.expertise-grid p,footer p,
+  .contact-heading-wrap>p{
+    font-size:16px!important;
+    line-height:1.85!important;
+  }
+  .split p.large{font-size:17px!important;line-height:1.85!important}
+  .job-card ul,.job-card li{font-size:15px!important;line-height:1.8!important}
+}
