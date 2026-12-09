@@ -1577,3 +1577,7 @@ footer p,
  .case-detail-top{flex-direction:column;gap:8px}
  .case-page-header,.case-page-footer{font-size:8px}
 }
+
+.lead-consent{display:flex!important;align-items:flex-start;gap:10px!important;font:11px/1.6 var(--sans)!important;letter-spacing:0!important;color:#c2cec1!important}
+.lead-consent input{width:16px!important;height:16px;min-width:16px;margin-top:2px;accent-color:#c5ed62}
+.lead-consent a{color:var(--lime);text-decoration:underline}
