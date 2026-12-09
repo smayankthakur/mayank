@@ -6,7 +6,6 @@ export const runtime = 'nodejs';
 const MAX_BODY_BYTES = 10_000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 5;
-// Best-effort per-instance limiter. For strict distributed limits, configure a shared store.
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
 const clean = (value: unknown, max: number) =>
@@ -48,7 +47,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Please submit a valid contact form.' }, { status: 400 });
     }
 
-    // Quiet bot trap: successful response without sending mail.
     if (clean(body.website, 200)) return NextResponse.json({ ok: true });
 
     const forwardedFor = request.headers.get('x-forwarded-for');
@@ -60,12 +58,19 @@ export async function POST(request: Request) {
       });
     }
 
+    const kind = clean(body.kind, 20);
     const name = clean(body.name, 100);
     const email = clean(body.email, 254);
     const phone = clean(body.phone, 30);
+    const company = clean(body.company, 120);
+    const role = clean(body.role, 120);
+    const projectType = clean(body.projectType, 120);
+    const budget = clean(body.budget, 80);
+    const timeline = clean(body.timeline, 80);
     const message = clean(body.message, 5000);
 
-    if (name.length < 2 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || message.length < 10) {
+    if (!['career', 'client'].includes(kind) || name.length < 2 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
       return NextResponse.json({ error: 'Please provide a valid name, email and message.' }, { status: 400 });
     }
 
@@ -77,7 +82,7 @@ export async function POST(request: Request) {
     const to = process.env.CONTACT_TO || process.env.MAIL_TO || 'smayankthakur25@gmail.com';
 
     if (!host || !Number.isInteger(port) || port < 1 || port > 65535 || !user || !pass || !from) {
-      return NextResponse.json({ error: 'Email delivery is not configured yet.' }, { status: 503 });
+      return NextResponse.json({ error: 'Email delivery is not configured yet. Please use the email or WhatsApp contact links.' }, { status: 503 });
     }
 
     const transporter = nodemailer.createTransport({
@@ -87,17 +92,34 @@ export async function POST(request: Request) {
       auth: { user, pass },
     });
 
+    const subject = kind === 'career' ? 'New hiring enquiry — Mayank Thakur portfolio' : 'New project enquiry — Mayank Thakur portfolio';
+    const text = [
+      'New portfolio enquiry',
+      '',
+      'Enquiry type: ' + kind,
+      'Name: ' + name,
+      'Email: ' + email,
+      'Phone: ' + (phone || 'Not provided'),
+      'Company: ' + (company || 'Not provided'),
+      'Role: ' + (role || 'Not provided'),
+      'Project type: ' + (projectType || 'Not provided'),
+      'Budget: ' + (budget || 'Not provided'),
+      'Timeline: ' + (timeline || 'Not provided'),
+      '',
+      'Message:',
+      message,
+    ].join('\n');
+
     await transporter.sendMail({
       from,
       to,
       replyTo: { name, address: email },
-      subject: 'New enquiry from Mayank Thakur portfolio',
-      text: `New portfolio enquiry\\n\\nName: ${name}\\nEmail: ${email}\\nPhone: ${phone || 'Not provided'}\\n\\nMessage:\\n${message}`,
+      subject,
+      text,
     });
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    // Avoid logging submitted contact details or exposing SMTP errors to visitors.
     console.error('[portfolio-contact] Delivery failed:', error instanceof Error ? error.name : 'unknown error');
     return NextResponse.json({ error: 'Unable to send your message right now. Please try again later.' }, { status: 500 });
   }
