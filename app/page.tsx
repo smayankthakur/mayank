@@ -1,108 +1,238 @@
 'use client';
+
 import { useEffect, useState } from 'react';
+import { EnquiryForm } from './components/EnquiryForm';
 
-const nav = [{id:'self',label:'Home'},{id:'about',label:'About'},{id:'work',label:'Experience'},{id:'project',label:'Projects'},{id:'expertise',label:'Skills'},{id:'journey',label:'Journey'},{id:'contact',label:'Contact'}];
+const navigation = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'contact', label: 'Contact' },
+];
+
 const projects = [
- {name:'Devine Tarot Online',status:'LIVE',type:'Digital platform · Wellness',desc:'Online tarot experience and digital service platform.',tags:'Digital platform · Experience',url:'https://thedivinetarotonline.com/'},
- {name:'Bracelet by Ammit',status:'LIVE',type:'E-commerce · Lifestyle',desc:'Trilingual crystal-bracelet shop with Razorpay checkout and an order-management back office.',tags:'E-commerce · Razorpay · Operations',url:'https://bba-xi-ruddy.vercel.app/'},
- {name:'BabyDocShop',status:'LIVE',type:'E-commerce · Ireland',desc:'Digital operations consulting supporting online commerce, inventory visibility and customer-journey improvements.',tags:'Digital operations · E-commerce · Growth',url:'https://babydoc-web.vercel.app/'},
- {name:'HairDoc',status:'LIVE',type:'Healthcare · Website',desc:'Booking-focused healthcare website experience designed to make service information and appointment enquiries easier to access.',tags:'Website · UX · Enquiries',url:'https://hairdoc.in/'},
- {name:'PreVot Associates',status:'LIVE',type:'Professional services',desc:'Credibility-led website experience for a professional services firm, with a focus on clear information and enquiry pathways.',tags:'Corporate website · UX · Lead generation',url:'https://prevotassociates.com/'},
- {name:'Global Corporate Tour',status:'LIVE',type:'Corporate travel',desc:'Corporate travel website and custom digital workflows supporting the business enquiry and tour-management experience.',tags:'Dashboard · Workflow · Web development',url:'https://globalcorporatetour.com/'},
- {name:'Lexi-OS',status:'IN DEVELOPMENT',type:'EdTech · SaaS',desc:'Learning platform in development, exploring multi-board curriculum navigation, adaptive quizzes and school-level insight.',tags:'Next.js · Supabase · Learning',url:'https://www.sitelytc.com/work'},
- {name:'Kundali OS',status:'IN DEVELOPMENT',type:'Decision intelligence',desc:'Product in development: a structured personal intelligence workspace translating complex chart systems into practical daily workflows.',tags:'Product design · Data · AI',url:'https://www.sitelytc.com/work'},
- {name:'Sitelytc Digital',status:'LIVE',type:'Digital studio · Founder-led',desc:'Founder-led digital delivery studio connecting web engineering, creative execution and business operations.',tags:'Web engineering · Delivery · Leadership',url:'https://sitelytc.com/'},
- {name:'Kovu The Tiger',status:'LIVE',type:'Interactive digital experience',desc:'Interactive brand and storytelling website for Kovu the Tiger.',tags:'Web experience · Storytelling',url:'https://shakti-the-tiger.vercel.app/'},
- {name:'Dealzook',status:'LIVE',type:'E-commerce · Marketplace',desc:'Digital shopping and marketplace experience.',tags:'E-commerce · Web development',url:'https://dealzook-web.vercel.app/'},
- {name:'Ozuna Tortilla Factory',status:'LIVE',type:'Food · Brand website',desc:'Brand and product website for a tortilla manufacturer.',tags:'Brand website · Web development',url:'https://ozunatortillafactory.com/'}
-];
-const jobs = [
- {date:'SEP 2021 — PRESENT',company:'Sitelytc Digital Media',mark:'ST',logo:'https://logoapi.sh/sitelytc.com.svg',role:'Director / Operations Lead',points:['Own end-to-end delivery and operational responsibility for web and digital projects.','Design and enforce workflows, SOPs and documentation standards to reduce execution errors and rework.','Act as the accountability point between clients, designers, developers and external vendors.','Manage scope, delivery priorities, quality and client communication; develop retainer-based engagements.']},
- {date:'FEB 2024 — OCT 2025',company:'The BabyDoc Group · Ireland',mark:'BD',logo:'https://logoapi.sh/babydocgroup.com.svg',role:'Freelance Digital Operations Consultant',points:['Supported digital commerce operations and cross-functional delivery for an international e-commerce business.','Contributed to inventory optimisation and abandoned-cart/email marketing initiatives supporting order conversion.','Supported a business processing approximately €80,000 in monthly order value; this is business order value, not personal revenue.']},
- {date:'AUG 2023 — FEB 2024',company:'CuringBusy',mark:'CB',logo:'https://logoapi.sh/curingbusy.com.svg',role:'Freelance Web Developer / Delivery Executive',points:['Delivered freelance web development work while coordinating requirements, timelines and client communication.','Supported execution handoffs and delivery follow-through across assigned projects.']},
- {date:'AUG 2021 — JUL 2023',company:'Trendzup Media',mark:'TM',logo:'https://logoapi.sh/trendzupmedia.com.svg',role:'Freelance Web Developer',points:['Built and maintained client websites and e-commerce experiences through freelance engagements.','Worked with WordPress, Shopify and responsive front-end implementation.']},
- {date:'FEB 2020 — JUN 2021',company:'SISDY Estylo Solutions LLP',mark:'SE',logo:"https://scontent.fdel7-2.fna.fbcdn.net/v/t39.30808-1/912746708_1741206388016526_6474900593035416055_n.avif?stp=dst-jpg_tt6&cstp=mx809x809&ctp=s200x200&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=uaB2qXumL1MQ7kNvwHtqOic&_nc_oc=Ado09gm2Sj3cZsvxrL2ytUM4mHdY9zm1DCxtuj7D6HqC98eK-4SNqpqSYH1vGrJSsdQ&_nc_zt=24&_nc_ht=scontent.fdel7-2.fna&_nc_gid=lOEt1P5hQ2A4oUcEP8lWjA&_nc_ss=7b3a8&oh=00_AQWh7YmVen4VxIbVHa823uY6eGDLqLDZLORSW-uDwiw0AQ&oe=6B1D8DF0",role:'Executive Assistant to CEO',points:['Supported executive coordination, communication, documentation and day-to-day business operations.']},
- {date:'FEB 2017 — AUG 2019',company:'Daftaar Workspaces',mark:'DW',logo:"https://scontent.fdel7-2.fna.fbcdn.net/v/t39.30808-1/916555656_1768233228645380_4982720515038485520_n.avif?stp=dst-jpg_tt6&cstp=mx749x749&ctp=s200x200&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=COgbejXLCScQ7kNvwH7a8nt&_nc_oc=Adpkt7zIhiuFaGTR58CSzNtFajCazbLn9-bkvhQf7qr_MuGwONvPexldC1XsV2fbpXg&_nc_zt=24&_nc_ht=scontent.fdel7-2.fna&_nc_gid=YHQopM6BkPvV7vr9O-hPSw&_nc_ss=7b3a8&oh=00_AQVvOz9YrgWHLNq0HBBNsrKEExUg8dBhu8CA24PPcCLXZw&oe=6B1DBCB7",role:'Community Relations Manager',points:['Managed community-facing operations, member experience and coordination in a coworking environment.']}
+  { name: 'Devine Tarot Online', type: 'Digital platform · Wellness', status: 'LIVE', description: 'An online tarot experience and digital service platform.', url: 'https://thedivinetarotonline.com/' },
+  { name: 'Kritvia Global Dashboard', type: 'SaaS · Business operations', status: 'PRODUCT', description: 'A founder-led business systems concept bringing CRM, operations and finance into role-based workspaces.', url: 'https://github.com/smayankthakur/Kritvia-Global-Dashboard' },
+  { name: 'BabyDocShop', type: 'E-commerce · Ireland', status: 'CLIENT ENGAGEMENT', description: 'Digital operations consulting supporting online commerce, inventory visibility and customer journeys.', url: 'https://babydoc-web.vercel.app/' },
+  { name: 'HairDoc', type: 'Healthcare · Website', status: 'LIVE', description: 'A booking-focused healthcare website experience with clear service information and enquiry paths.', url: 'https://hairdoc.in/' },
+  { name: 'PreVot Associates', type: 'Professional services', status: 'LIVE', description: 'A credibility-led professional services website focused on clarity and enquiries.', url: 'https://prevotassociates.com/' },
+  { name: 'Global Corporate Tour', type: 'Corporate travel', status: 'LIVE', description: 'A corporate travel website and digital workflows supporting business enquiries.', url: 'https://globalcorporatetour.com/' },
+  { name: 'Lexi-OS', type: 'EdTech · SaaS', status: 'IN DEVELOPMENT', description: 'A learning platform in development exploring curriculum navigation and adaptive practice.', url: 'https://lexi-os.vercel.app/' },
+  { name: 'Sitelytc Digital', type: 'Digital studio', status: 'LIVE', description: 'A founder-led digital delivery studio connecting web engineering and business operations.', url: 'https://sitelytc.com/' },
+  { name: 'Kovu The Tiger', type: 'Interactive experience', status: 'LIVE', description: 'An interactive brand and storytelling website.', url: 'https://shakti-the-tiger.vercel.app/' },
+  { name: 'Dealzook', type: 'E-commerce · Marketplace', status: 'LIVE', description: 'A digital shopping and marketplace experience.', url: 'https://dealzook-web.vercel.app/' },
+  { name: 'Ozuna Tortilla Factory', type: 'Food · Brand website', status: 'LIVE', description: 'A brand and product website for a tortilla manufacturer.', url: 'https://ozunatortillafactory.com/' },
 ];
 
-const journey = [
- {year:'2013',period:'2013',kind:'EDUCATION',title:'Completed Class 12 · CBSE',place:'New Delhi, India',detail:'Completed senior secondary education. This marks the formal education milestone listed in my CV.'},
- {year:'2017',period:'FEB 2017 — AUG 2019',kind:'WORK EXPERIENCE',title:'Community Relations Manager',place:'Daftaar Workspaces Pvt. Ltd.',detail:'Managed workspace operations, member coordination, issue resolution and day-to-day community experience.'},
- {year:'2018',period:'2018 — PRESENT',kind:'FOUNDER MILESTONE',title:'Founded Sitelytc Digital Media',place:'Sitelytc Digital Media',detail:'Started building a digital services business alongside professional engagements, growing into a founder-led web and digital delivery studio.'},
- {year:'2019',period:'AUG 2019',kind:'CAREER TRANSITION',title:'Completed Daftaar chapter',place:'Daftaar Workspaces Pvt. Ltd.',detail:'Concluded the community operations role and continued developing the next stage of the professional journey.'},
- {year:'2020',period:'FEB 2020 — JUN 2021',kind:'WORK EXPERIENCE',title:'Executive Assistant to CEO',place:'SISDY Estylo Solutions LLP · IIT-Delhi venture',detail:'Supported CEO-level coordination, meeting documentation, action tracking and operational follow-through.'},
- {year:'2021',period:'AUG 2021 — JUL 2023',kind:'FREELANCE ENGAGEMENT',title:'Web Developer',place:'Trendzup Media · via Sitelytc',detail:'Delivered WordPress websites and landing pages, UX improvements and performance work; supported Amazon Seller Central and e-commerce operations.'},
- {year:'2021',period:'SEP 2021 — PRESENT',kind:'LEADERSHIP MILESTONE',title:'Director / Operations Lead',place:'Sitelytc Digital Media',detail:'Stepped into director and operations leadership while continuing hands-on engineering, client delivery and team coordination.'},
- {year:'2023',period:'AUG 2023 — FEB 2024',kind:'FREELANCE ENGAGEMENT',title:'Web Developer / Delivery Executive',place:'CuringBusy · via Sitelytc',detail:'Delivered conversion-focused WordPress websites and landing pages, responsive UX improvements and coordinated delivery.'},
- {year:'2024',period:'FEB 2024 — OCT 2025',kind:'INTERNATIONAL CLIENT',title:'Digital Operations Consultant',place:'The BabyDoc Group · Ireland · via Sitelytc',detail:'Supported international e-commerce operations, order tracking, inventory visibility, abandoned-cart recovery and coordination. Approx. €80,000 monthly order value refers to business orders supported, not personal revenue.'},
- {year:'2025',period:'OCT 2025',kind:'CLIENT ENGAGEMENT',title:'Completed BabyDoc engagement',place:'The BabyDoc Group · Ireland',detail:'Concluded the freelance digital operations engagement after supporting the international client through Sitelytc.'},
- {year:'2026',period:'PRESENT',kind:'CURRENT CHAPTER',title:'Building products, teams & digital systems',place:'Sitelytc · Kritvia',detail:'Continuing founder-led digital delivery and hands-on software engineering, with a focus on productised systems, web platforms and practical AI.'}
+const experience = [
+  { date: '2018 — PRESENT · DIRECTOR / OPERATIONS LEAD SINCE SEP 2021', company: 'Sitelytc Digital Media', role: 'Founder / Director · Operations Lead', details: ['Own end-to-end delivery and operational responsibility for web and digital projects.', 'Build workflows, SOPs and documentation standards to reduce execution errors and rework.', 'Coordinate clients, designers, developers and external vendors.', 'Manage scope, delivery priorities, quality and client communication.'], url: 'https://sitelytc.com/' },
+  { date: 'FEB 2024 — OCT 2025', company: 'The BabyDoc Group · Ireland', role: 'Freelance Digital Operations Consultant', details: ['Supported digital commerce operations and cross-functional delivery.', 'Contributed to inventory optimisation and abandoned-cart/email marketing initiatives.', 'Supported a business processing approximately €80,000 in monthly order value; this is business order value, not personal revenue.'], url: 'https://babydoc-web.vercel.app/' },
+  { date: 'AUG 2023 — FEB 2024', company: 'CuringBusy', role: 'Freelance Web Developer / Delivery Executive', details: ['Delivered web development work while coordinating requirements, timelines and client communication.', 'Supported execution handoffs and delivery follow-through.'], url: 'https://curingbusy.com/' },
+  { date: 'AUG 2021 — JUL 2023', company: 'Trendzup Media', role: 'Freelance Web Developer', details: ['Built and maintained client websites and e-commerce experiences.', 'Worked with WordPress, Shopify and responsive front-end implementation.'], url: 'https://www.trendzupmediac.com/' },
+  { date: 'FEB 2020 — JUN 2021', company: 'SISDY Estylo Solutions LLP', role: 'Executive Assistant to CEO', details: ['Supported executive coordination, communication, documentation and day-to-day business operations.'] },
+  { date: 'FEB 2017 — AUG 2019', company: 'Daftaar Workspaces', role: 'Community Relations Manager', details: ['Managed community-facing operations, member experience and coordination in a coworking environment.'] },
 ];
 
-const journeyYears = Array.from(new Set(journey.map(item=>item.year))).map(year=>({year,items:journey.filter(item=>item.year===year)}));
-
-const expertise = [
- ['Frontend & application development','Next.js · Full-stack web applications · Responsive interfaces'],
- ['Backend development','Node.js · Server-side logic · API development & integrations'],
- ['CMS & commerce','WordPress · Shopify · E-commerce websites and workflows'],
- ['Relational data','Supabase · PostgreSQL · Database-driven applications'],
- ['Cloud data services','Firebase · Cloud Firestore · Application data services'],
- ['Deployment & communication','Render · Vercel · Resend · Production deployment and email integration']
+const skills = [
+  ['Frontend & applications', 'Next.js · React · Responsive interfaces'],
+  ['Backend development', 'Node.js · APIs · Server-side integrations'],
+  ['CMS & commerce', 'WordPress · Shopify · E-commerce workflows'],
+  ['Relational data', 'Supabase · PostgreSQL'],
+  ['Cloud data services', 'Firebase · Cloud Firestore'],
+  ['Deployment & email', 'Vercel · Render · Resend'],
 ];
-function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}) {return <div className="reveal" style={{'--delay':delay+'ms'} as React.CSSProperties}>{children}</div>}
-export default function Home(){
- const [progress,setProgress]=useState(0),[active,setActive]=useState('self'),[menu,setMenu]=useState(false),[year,setYear]=useState(2026),[journeyIndex,setJourneyIndex]=useState(0),[journeyPaused,setJourneyPaused]=useState(false),[contactStatus,setContactStatus]=useState('idle'),[contactPhrase,setContactPhrase]=useState(0);
- 
- useEffect(()=>{setYear(new Date().getFullYear());const update=()=>{const d=document.documentElement;setProgress(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100);let current='self';nav.forEach(n=>{const el=document.getElementById(n.id);if(el&&el.getBoundingClientRect().top<160)current=n.id});setActive(current);document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight*.9)el.classList.add('visible')})};update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update)},[]);
- useEffect(()=>{if(journeyPaused)return;const timer=window.setInterval(()=>setJourneyIndex(index=>(index+1)%journeyYears.length),5200);return()=>window.clearInterval(timer)},[journeyPaused]);
- useEffect(()=>{const timer=window.setInterval(()=>setContactPhrase(index=>(index+1)%3),3200);return()=>window.clearInterval(timer)},[]);
- const close=()=>setMenu(false);
- const submitContact=(event:React.FormEvent<HTMLFormElement>)=>{event.preventDefault();const form=event.currentTarget;const data=new FormData(form);const name=String(data.get('name')||'').trim();const email=String(data.get('email')||'').trim();const phone=String(data.get('phone')||'').trim();const message=String(data.get('message')||'').trim();const text=['Hello Mayank, I found your portfolio and would like to connect.','','Name: '+name,'Email: '+email,'Phone: '+(phone||'Not provided'),'','Message:',message].join('\n');const url='https://wa.me/917291849403?text='+encodeURIComponent(text);window.open(url,'_blank','noopener,noreferrer');setContactStatus('whatsapp');};
- return <main>
-  <div className="scroll-progress" style={{width:progress+'%'}}/>
-  <header className="header"><div className="header-inner"><a className="brand" href="#self">M<span>.</span>T<span className="slash">/</span></a><button className="menu-button" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">{menu?'✕':'☰'}</button><nav className={menu?'nav-menu open':'nav-menu'}>{nav.map(n=><a key={n.id} className={active===n.id?'active':''} href={'#'+n.id} onClick={close}>{n.label}</a>)}</nav></div></header>
-  <section className="hero section-wrap" id="self"><div className="hero-copy"><span className="eyebrow"><i/> FULL-STACK DEVELOPER · WEB APPLICATIONS · PRODUCTION DELIVERY</span><p className="micro">FULL-STACK DEVELOPER / MAYANK THAKUR</p><h1><span className="hero-title-line">Full-Stack Developer</span><br/><em className="hero-title-line">Mayank Thakur</em><span className="accent">.</span></h1><p className="hero-intro">I build websites, e-commerce experiences and web applications using Next.js, Node.js, WordPress and Shopify — connecting backend services, databases and production deployments to deliver practical digital products.</p><div className="hero-actions"><a className="button primary" href="#project">Explore my work ↘</a><a className="button secondary cv-download" href="/Mayank_Thakur_Technical_Lead_CV.pdf" download="Mayank_Thakur_Technical_Lead_CV.pdf" target="_blank" rel="noreferrer">Download CV ↓</a><a className="underlink" href="mailto:smayankthakur25@gmail.com">Start a conversation ↗</a></div><div className="hero-meta"><span>NEW DELHI, INDIA · DIGITAL DELIVERY</span><span>SCROLL TO EXPLORE ↓</span></div></div><div className="hero-art"><div className="portrait"><img src="/images/mayank-founder.png" alt="Mayank Thakur profile portrait"/><div className="portrait-label"><small>THE PERSON BEHIND THE PIXELS</small><b>Mayank Thakur</b></div></div><div className="orbit one"/><div className="orbit two"/><div className="float-card">✳ Ideas into impact</div><div className="float-card second">Currently building <b>AI × Web</b></div></div></section>
-  <div className="ticker"><div>SOFTWARE ENGINEERING　✳　AI AUTOMATION　✳　DIGITAL PRODUCTS　✳　CREATIVE TECHNOLOGY　✳　TECHNICAL LEADERSHIP　✳　</div><div>SOFTWARE ENGINEERING　✳　AI AUTOMATION　✳　DIGITAL PRODUCTS　✳　CREATIVE TECHNOLOGY　✳　TECHNICAL LEADERSHIP　✳　</div></div>
-  <section className="section-wrap section" id="about"><Reveal><div className="kicker"><span>01 / ABOUT</span><span>THE SHORT VERSION</span></div><div className="split"><h2>From idea<br/>to working<br/><em>software.</em></h2><div><p className="large">I am a <b>Full-Stack Developer</b> working across web application development, e-commerce and digital product delivery.</p><p>My hands-on stack includes Next.js and Node.js, with Supabase PostgreSQL and Firebase Firestore for data services. I also build with WordPress and Shopify, deploy applications through Render and Vercel, and integrate transactional email with Resend. As Director of Sitelytc Digital Media, I combine development with project ownership and team coordination.</p><a className="underlink" href="https://sitelytc.com" target="_blank" rel="noreferrer">Explore Sitelytc ↗</a></div></div><div className="stats"><div><b>01</b><span>Full-stack application development</span></div><div><b>02</b><span>CMS & e-commerce delivery</span></div><div><b>03</b><span>Backend & database integration</span></div><div><b>04</b><span>Production deployment & support</span></div></div></Reveal></section>
-  <section className="employment" id="work"><div className="section-wrap"><Reveal><div className="kicker"><span>02 / WORK EXPERIENCE</span><span>OWNERSHIP · DELIVERY · LEADERSHIP</span></div><div className="section-heading"><h2>Experience built<br/><em>through delivery.</em></h2><p>Professional roles, founder responsibilities and freelance engagements — with hands-on development and delivery ownership at the centre.</p></div></Reveal><div className="job-grid">{jobs.map((j,i)=><Reveal key={j.company} delay={i*65}><article className="job-card"><div className="job-card-top"><small>{j.date}</small><span className="job-company-mark" aria-label={j.company+" logo"} title={j.company}><span>{j.mark}</span>{j.logo&&<img src={j.logo} alt={j.company+" logo"} loading="lazy" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}</span></div><h3>{j.company}</h3><b>{j.role}</b><ul>{j.points.map(p=><li key={p}>{p}</li>)}</ul></article></Reveal>)}</div></div></section>
-  <section className="projects" id="project"><div className="section-wrap"><Reveal><div className="kicker"><span>03 / SELECTED PROJECTS</span><span>THOUGHT → BUILD → IMPACT</span></div><div className="section-heading"><h2>Websites, stores<br/><em>and digital products.</em></h2><p>A selection of client and founder-led work across websites, e-commerce and software products. Project descriptions focus on the work and capabilities without inventing performance results.</p></div></Reveal><div className="project-grid">{projects.map((p,i)=><Reveal key={p.name} delay={i*45}><article className="project-card"><div className="project-top"><span>0{i+1}</span><span>{p.type}</span><span className="project-status">{p.status}</span></div><h3>{p.name}</h3><p>{p.desc}</p><div className="tags">{p.tags.split(' · ').map(t=><span key={t}>{t}</span>)}</div><a className="project-arrow" href={p.url} target="_blank" rel="noreferrer" aria-label={`View ${p.name} project`}>↗</a><a className="project-view-link" href={p.url} target="_blank" rel="noreferrer">VIEW PROJECT ↗</a></article></Reveal>)}</div></div></section>
-  <section className="section-wrap section" id="expertise"><Reveal><div className="kicker"><span>04 / EXPERTISE</span><span>CRAFT MEETS CLARITY</span></div><div className="section-heading"><h2>The tools behind<br/><em>the delivery.</em></h2><p>A focused view of the technologies and platforms I have confirmed using across application development, commerce, data and deployment.</p></div></Reveal><div className="expertise-grid">{expertise.map((e,i)=><Reveal key={e[0]} delay={i*55}><article><span>0{i+1}</span><h3>{e[0]}</h3><p>{e[1]}</p></article></Reveal>)}</div></section>
-  <section className="studio">
-   <div className="studio-copy">
-    <div className="kicker light"><span>ENGINEERING TOOLKIT</span><span>VERIFIED TECHNOLOGIES</span></div>
-    <h2>Build it.<br/><em>Connect it.</em><br/>Ship it.</h2>
-    <p>My work spans the application layer, backend services, data platforms and deployment. I choose tools around the product requirements and the needs of the people using it.</p>
-    <p className="skill-cloud-foot">FULL-STACK DEVELOPMENT · E-COMMERCE · PRODUCTION DELIVERY</p>
-   </div>
-   <div className="studio-visual">
-    <div className="skill-cloud">
-     <div className="skill-cloud-heading">MY CONFIRMED STACK <span>10 TECHNOLOGIES</span></div>
-     <div className="skill-icon-grid">
-      {[
-       {n:"Next.js",logo:"nextdotjs/FFFFFF",detail:"Web application framework used for full-stack development.",href:"https://nextjs.org/docs"},
-       {n:"Node.js",logo:"nodedotjs/5FA04E",detail:"Server-side JavaScript, APIs and integrations.",href:"https://nodejs.org/docs/latest/api/"},
-       {n:"WordPress",logo:"wordpress/21759B",detail:"CMS websites and content-driven web experiences.",href:"https://wordpress.org/documentation/"},
-       {n:"Shopify",logo:"shopify/7AB55C",detail:"E-commerce storefronts and commerce workflows.",href:"https://shopify.dev/docs"},
-       {n:"Supabase",logo:"supabase/3FCF8E",detail:"Backend platform and PostgreSQL data services.",href:"https://supabase.com/docs"},
-       {n:"PostgreSQL",logo:"postgresql/4169E1",detail:"Relational database used through Supabase PostgreSQL.",href:"https://www.postgresql.org/docs/"},
-       {n:"Firebase",logo:"firebase/FFCA28",detail:"Firebase platform, including Cloud Firestore.",href:"https://firebase.google.com/docs"},
-       {n:"Render",logo:"render/46E3B7",detail:"Application hosting and deployment platform.",href:"https://render.com/docs"},
-       {n:"Vercel",logo:"vercel/FFFFFF",detail:"Web application deployment and hosting platform.",href:"https://vercel.com/docs"},
-       {n:"Resend",logo:"resend/FFFFFF",detail:"Transactional email delivery and application email integration.",href:"https://resend.com/docs"}
-      ].map((x,i)=><a className="skill-icon" key={x.n} href={x.href} target="_blank" rel="noreferrer" aria-label={x.n+": "+x.detail} title={x.detail} style={{animationDelay:(i*55)+"ms"}}><span className="skill-logo-wrap"><img src={"https://cdn.simpleicons.org/"+x.logo} alt="" loading="lazy"/></span><span className="skill-name">{x.n}</span><span className="skill-tooltip">{x.detail}</span></a>)}
-     </div>
-     <div className="skill-cloud-foot">NEXT.JS · NODE.JS · DATA · DEPLOYMENT · EMAIL</div>
-    </div>
-   </div>
-   <div className="github-contribution-panel github-activity-panel">
-    <div className="github-contribution-heading"><span>GITHUB ACTIVITY</span><a href="https://github.com/Smayankthakur" target="_blank" rel="noreferrer">VIEW PROFILE ↗</a></div>
-    <div className="github-activity-user"><span className="github-activity-avatar">MT</span><span><b>@Smayankthakur</b><small>Code, experiments & project work</small></span></div>
-    <a className="github-chart-link" href="https://github.com/Smayankthakur" target="_blank" rel="noreferrer"><img src="https://ghchart.rshah.org/91ad45/Smayankthakur" alt="GitHub contribution activity for Mayank Thakur" loading="lazy"/></a>
-    <div className="github-contribution-foot"><span>PUBLIC CONTRIBUTION HISTORY</span><span>GITHUB.COM ↗</span></div>
-   </div>
-  </section>
-  <section className="section-wrap section journey-section" id="journey"><Reveal><div className="kicker"><span>05 / THE JOURNEY</span><span>ALWAYS IN PROGRESS</span></div><h2 className="journey-title">Built through<br/><em>doing the work.</em></h2><p className="journey-intro">A career timeline beginning with CBSE Class 12 completion in 2013, followed by professional roles, freelance engagements and founder milestones.</p></Reveal><div className="roadmap" onMouseEnter={()=>setJourneyPaused(true)} onMouseLeave={()=>setJourneyPaused(false)} onFocus={()=>setJourneyPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setJourneyPaused(false)}}><div className="roadmap-track" aria-label="Select a year in the journey"><div className="roadmap-rail"/><div className="roadmap-fill" style={{width:journeyYears.length>1?(journeyIndex/(journeyYears.length-1))*100+'%':'0%'}}/>{journeyYears.map((group,i)=><button key={group.year} className={'roadmap-stop '+(i===journeyIndex?'active ':'')+(i<journeyIndex?'complete':'')} style={{left:(i/(journeyYears.length-1))*100+'%'}} onClick={()=>setJourneyIndex(i)} aria-label={'Show '+group.year+' milestones'} aria-pressed={i===journeyIndex}><span className="roadmap-dot"/><span className="roadmap-year">{group.year}</span></button>)}</div><div className="roadmap-controls"><span>2013 <i/> {journeyYears[journeyYears.length-1].year}</span><div className="roadmap-buttons"><button onClick={()=>setJourneyIndex(i=>(i-1+journeyYears.length)%journeyYears.length)} aria-label="Previous year">←</button><button onClick={()=>setJourneyPaused(!journeyPaused)} aria-label={journeyPaused?'Resume journey animation':'Pause journey animation'}>{journeyPaused?'▶':'Ⅱ'}</button><button onClick={()=>setJourneyIndex(i=>(i+1)%journeyYears.length)} aria-label="Next year">→</button></div><span>A TIMELINE IN MOTION</span></div><div className="roadmap-card-wrap" aria-live="polite"><article className="roadmap-card" key={journeyYears[journeyIndex].year}><div className="roadmap-card-year"><span>{journeyYears[journeyIndex].year}</span><small>{String(journeyIndex+1).padStart(2,'0')} / {String(journeyYears.length).padStart(2,'0')}</small></div><div className="roadmap-card-content">{journeyYears[journeyIndex].items.map((item,i)=><div className="roadmap-milestone" key={item.title}><div className="roadmap-card-meta"><b>{item.kind}</b><small>{item.period}</small></div><h3>{item.title}</h3><strong>{item.place}</strong><p>{item.detail}</p></div>)}</div><span className="roadmap-card-mark">✳</span></article></div></div></section>
-  <footer id="contact"><div className="section-wrap"><Reveal><div className="kicker light"><span>06 / CONTACT</span><span>GOOD THINGS START WITH A HELLO</span></div><div className="contact-layout"><div className="contact-intro"><div className="contact-heading-wrap"><span className="contact-overline">HAVE A GOOD IDEA?</span><h2>Let’s build<br/><em key={contactPhrase} className="contact-rotating-phrase">{["something useful.","something meaningful.","something remarkable."][contactPhrase]}</em></h2><p>Have a web application, e-commerce project or digital product to deliver? Let’s turn the next idea into something people can use.</p></div><div className="contact-grid"><a className="contact-primary" href="mailto:smayankthakur25@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>smayankthakur25@gmail.com</span></a><a href="tel:+917291849403"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.38 2.7a2 2 0 0 1-.57 1.7L7.1 9.94a16 16 0 0 0 6 6l1.82-1.82a2 2 0 0 1 1.7-.57l2.7.38A2 2 0 0 1 22 16.92z"/></svg><span>+91 72918 49403</span></a><a href="https://wa.me/917291849403" target="_blank" rel="noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt=""/><span>WhatsApp</span></a><a href="https://www.linkedin.com/in/mayank-thakur-438101138/" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a><a href="https://github.com/smayankthakur" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a><a href="https://sitelytc.com" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Sitelytc.com</span></a></div></div><form className="portfolio-contact-form" onSubmit={submitContact}><div className="form-row"><label>Your name<input name="name" type="text" placeholder="Full name" required minLength={2} maxLength={100}/></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required maxLength={254}/></label></div><label>Phone (optional)<input name="phone" type="tel" placeholder="+91 ..." maxLength={30}/></label><label>Your message<textarea name="message" placeholder="Tell me a little about your project or idea..." rows={5} required minLength={10} maxLength={5000}/></label><div className="form-submit-row"><button className="button primary" type="submit">Continue in WhatsApp <span aria-hidden="true">↗</span></button><span role="status" aria-live="polite">{contactStatus==='whatsapp'?'WhatsApp opened with your message. Review it and press Send there.':''}</span></div><p className="contact-privacy-note">Your message is prepared in WhatsApp. You can review or edit it before sending; nothing is sent automatically from this website.</p></form></div></Reveal><div className="footer-bottom"><a className="brand" href="#self">M<span>.</span>T<span className="slash">/</span></a><small>© {year} MAYANK THAKUR · MADE WITH INTENT</small><a href="#self">BACK TO TOP ↑</a></div></div></footer>
-  <a className="floating-whatsapp" href="https://wa.me/917291849403?text=Hello%20Mayank%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noreferrer" aria-label="Chat with Mayank on WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt=""/><span>Let's talk</span></a>
- </main>
+
+const milestones = [
+  ['2013', 'Completed Class 12 · CBSE', 'New Delhi, India'],
+  ['2017', 'Community Relations Manager', 'Daftaar Workspaces'],
+  ['2018', 'Founded Sitelytc Digital Media', 'Founder milestone'],
+  ['2020', 'Executive Assistant to CEO', 'SISDY Estylo Solutions LLP'],
+  ['2021', 'Web Developer → Director / Operations Lead', 'Trendzup Media · Sitelytc'],
+  ['2023', 'Web Developer / Delivery Executive', 'CuringBusy'],
+  ['2024', 'Digital Operations Consultant', 'The BabyDoc Group · Ireland'],
+  ['2026', 'Building products and digital systems', 'Sitelytc · Kritvia'],
+];
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('about');
+  const [year, setYear] = useState(2026);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+    const updateActiveSection = () => {
+      let current = 'about';
+      navigation.forEach((item) => {
+        const section = document.getElementById(item.id);
+        if (section && section.getBoundingClientRect().top < 170) current = item.id;
+      });
+      setActiveSection(current);
+    };
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    updateActiveSection();
+    return () => window.removeEventListener('scroll', updateActiveSection);
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <main>
+      <a className="skip-link" href="#about">Skip to content</a>
+      <div className="scroll-progress" aria-hidden="true" />
+      <header className="header">
+        <div className="header-inner">
+          <a className="brand" href="#top" aria-label="Mayank Thakur home">M<span>.</span>T<span className="slash">/</span></a>
+          <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? '✕' : '☰'}</button>
+          <nav id="primary-navigation" className={menuOpen ? 'nav-menu open' : 'nav-menu'} aria-label="Main navigation">
+            {navigation.map((item) => (
+              <a key={item.id} className={activeSection === item.id ? 'active' : ''} href={'#' + item.id} onClick={closeMenu}>{item.label}</a>
+            ))}
+            <a href="/careers" onClick={closeMenu}>Careers</a>
+            <a href="/work-with-me" onClick={closeMenu}>Work with me</a>
+          </nav>
+        </div>
+      </header>
+
+      <section className="hero section-wrap" id="top">
+        <div className="hero-copy">
+          <span className="eyebrow"><i /> TECHNICAL FOUNDER · FULL-STACK ENGINEERING · PRODUCT DELIVERY</span>
+          <p className="micro">TECHNICAL FOUNDER / MAYANK THAKUR</p>
+          <h1><span className="hero-title-line">Technical Founder</span><br /><em className="hero-title-line">Full-Stack Developer</em><span className="accent">.</span></h1>
+          <p className="hero-intro">I build digital products, business platforms and web experiences — combining hands-on engineering with product thinking and founder-level delivery ownership. Through Sitelytc and Kritvia, I work across client projects and product development, from the first requirements to a working release.</p>
+          <div className="hero-actions">
+            <a className="button primary" href="/careers">For recruiters ↗</a>
+            <a className="button secondary" href="/work-with-me">For clients ↗</a>
+            <a className="underlink" href="/Mayank_Thakur_Technical_Lead_CV.pdf" download>Download CV ↓</a>
+          </div>
+          <div className="hero-meta"><span>NEW DELHI, INDIA · AVAILABLE FOR INTERNATIONAL OPPORTUNITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </div>
+        <div className="hero-art">
+          <div className="portrait">
+            <img src="/images/mayank-founder.png" alt="Mayank Thakur" />
+            <div className="portrait-label"><small>THE PERSON BEHIND THE PIXELS</small><b>Mayank Thakur</b></div>
+          </div>
+          <div className="orbit one" />
+          <div className="orbit two" />
+          <div className="float-card">✳ Ideas into impact</div>
+          <div className="float-card second">Currently building <b>AI × Web</b></div>
+        </div>
+      </section>
+
+      <div className="ticker"><div>SOFTWARE ENGINEERING　✳　AI AUTOMATION　✳　DIGITAL PRODUCTS　✳　CREATIVE TECHNOLOGY　✳　TECHNICAL LEADERSHIP　✳　</div><div>SOFTWARE ENGINEERING　✳　AI AUTOMATION　✳　DIGITAL PRODUCTS　✳　CREATIVE TECHNOLOGY　✳　TECHNICAL LEADERSHIP　✳　</div></div>
+
+      <section className="section-wrap section" id="about">
+        <div className="kicker"><span>01 / ABOUT</span><span>THE SHORT VERSION</span></div>
+        <div className="split">
+          <h2>From idea<br />to working<br /><em>software.</em></h2>
+          <div>
+            <p className="large">I am a <b>Full-Stack Developer</b> working across web application development, e-commerce and digital product delivery.</p>
+            <p>My hands-on stack includes Next.js and Node.js, with Supabase PostgreSQL and Firebase Firestore for data services. I also build with WordPress and Shopify, deploy applications through Render and Vercel, and integrate transactional email with Resend. As Director of Sitelytc Digital Media, I combine development with project ownership and team coordination.</p>
+            <a className="underlink" href="https://sitelytc.com/" target="_blank" rel="noreferrer">Explore Sitelytc ↗</a>
+          </div>
+        </div>
+        <div className="stats">
+          <div><b>01</b><span>Full-stack application development</span></div>
+          <div><b>02</b><span>CMS & e-commerce delivery</span></div>
+          <div><b>03</b><span>Backend & database integration</span></div>
+          <div><b>04</b><span>Production deployment & support</span></div>
+        </div>
+      </section>
+
+      <section className="employment" id="experience">
+        <div className="section-wrap">
+          <div className="kicker"><span>02 / EXPERIENCE</span><span>OWNERSHIP · DELIVERY · LEADERSHIP</span></div>
+          <div className="section-heading"><h2>Experience built<br /><em>through delivery.</em></h2><p>Professional roles, founder responsibilities and freelance engagements — with hands-on development and delivery ownership at the centre.</p></div>
+          <div className="job-grid">
+            {experience.map((job, index) => (
+              <article className="job-card" key={job.company}>
+                <div className="job-card-top"><small>{job.date}</small><span className="job-company-mark"><span>{String(index + 1).padStart(2, '0')}</span></span></div>
+                <h3>{job.company}</h3>
+                <b>{job.role}</b>
+                <ul>{job.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                {job.url ? <a className="underlink" href={job.url} target="_blank" rel="noreferrer">Visit organisation ↗</a> : null}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="projects" id="projects">
+        <div className="section-wrap">
+          <div className="kicker"><span>03 / SELECTED PROJECTS</span><span>THOUGHT → BUILD → DELIVERY</span></div>
+          <div className="section-heading"><h2>Websites, stores<br /><em>and digital products.</em></h2><div><p>A selection of client and founder-led work across websites, e-commerce and software products. Descriptions focus on confirmed work without inventing performance results.</p><a className="underlink" href="/case-studies">Explore detailed case studies ↗</a></div></div>
+          <div className="project-grid">
+            {projects.map((project, index) => (
+              <article className="project-card" key={project.name}>
+                <div className="project-top"><span>{String(index + 1).padStart(2, '0')}</span><span>{project.type}</span><span className="project-status">{project.status}</span></div>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <div className="project-actions"><a className="project-view-link" href={project.url} target="_blank" rel="noreferrer">VIEW PROJECT ↗</a><a className="project-view-link" href="/case-studies">CASE STUDIES ↗</a></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-wrap section" id="skills">
+        <div className="kicker"><span>04 / EXPERTISE</span><span>CRAFT MEETS CLARITY</span></div>
+        <div className="section-heading"><h2>The tools behind<br /><em>the delivery.</em></h2><p>A focused view of the technologies and platforms used across application development, commerce, data and deployment.</p></div>
+        <div className="expertise-grid">
+          {skills.map((skill, index) => (
+            <article key={skill[0]}><span>{String(index + 1).padStart(2, '0')}</span><h3>{skill[0]}</h3><p>{skill[1]}</p></article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-wrap section journey-section" id="journey">
+        <div className="kicker"><span>05 / THE JOURNEY</span><span>ALWAYS IN PROGRESS</span></div>
+        <h2 className="journey-title">Built through<br /><em>doing the work.</em></h2>
+        <p className="journey-intro">A career timeline beginning with CBSE Class 12 completion in 2013, followed by professional roles, freelance engagements and founder milestones.</p>
+        <div className="job-grid">
+          {milestones.map((milestone) => (
+            <article className="job-card" key={milestone[0] + milestone[1]}>
+              <div className="job-card-top"><small>{milestone[0]}</small></div>
+              <h3>{milestone[1]}</h3>
+              <p>{milestone[2]}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer id="contact">
+        <div className="section-wrap">
+          <div className="kicker light"><span>06 / CONTACT</span><span>GOOD THINGS START WITH A HELLO</span></div>
+          <div className="contact-layout">
+            <div className="contact-intro">
+              <div className="contact-heading-wrap">
+                <span className="contact-overline">HAVE A GOOD IDEA?</span>
+                <h2>Let’s build<br /><em>something meaningful.</em></h2>
+                <p>Hiring for a full-stack role or planning a product build? Tell me what you’re working on and let’s find the right next step.</p>
+                <div className="contact-cta-row">
+                  <a className="contact-cta-primary" href="mailto:smayankthakur25@gmail.com?subject=Full-stack%20developer%20opportunity">Discuss a hiring opportunity ↗</a>
+                  <a className="contact-cta-secondary" href="https://wa.me/917291849403" target="_blank" rel="noreferrer">Discuss a project on WhatsApp ↗</a>
+                </div>
+              </div>
+              <div className="contact-grid">
+                <a className="contact-primary" href="mailto:smayankthakur25@gmail.com">smayankthakur25@gmail.com</a>
+                <a href="tel:+917291849403">+91 72918 49403</a>
+                <a href="https://www.linkedin.com/in/mayank-thakur-438101138/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                <a href="https://github.com/Smayankthakur" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <a href="https://sitelytc.com/" target="_blank" rel="noreferrer">Sitelytc.com ↗</a>
+              </div>
+            </div>
+            <EnquiryForm kind='client' />
+          </div>
+          <div className="footer-bottom">
+            <a className="brand" href="#top">M<span>.</span>T<span className="slash">/</span></a>
+            <small>© {year} MAYANK THAKUR · MADE WITH INTENT</small>
+            <a href="#top">BACK TO TOP ↑</a>
+          </div>
+        </div>
+      </footer>
+
+      <a className="floating-whatsapp" href="https://wa.me/917291849403" target="_blank" rel="noreferrer" aria-label="Chat with Mayank on WhatsApp"><span>Let's talk ↗</span></a>
+    </main>
+  );
 }

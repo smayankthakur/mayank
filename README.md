@@ -109,3 +109,14 @@ Whether it’s a product to build, a workflow to improve or a digital experience
 
 </div>
 
+
+
+## Portfolio analytics
+
+Optional Google Analytics 4 interaction tracking is consent-based. To enable it, add the following environment variable in Vercel and redeploy:
+
+```env
+NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
+```
+
+The consent prompt is shown only when the measurement ID is configured. Analytics do not load until a visitor accepts; rejecting stores the choice locally. Tracked interactions use the `data-track` attribute on selected portfolio links and actions. No measurement ID is committed to source control.
