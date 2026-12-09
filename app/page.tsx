@@ -120,9 +120,9 @@ export default function Home() {
           <h1><span className="hero-title-line">Technical Founder</span><br /><em className="hero-title-line">Full-Stack Developer</em><span className="accent">.</span></h1>
           <p className="hero-intro">I build digital products, business platforms and web experiences — combining hands-on engineering with product thinking and founder-level delivery ownership. Through Sitelytc and Kritvia, I work across client projects and product development, from the first requirements to a working release.</p>
           <div className="hero-actions">
-            <a className="button primary" href="#projects">Explore projects ↘</a>
-            <a className="button secondary" href="/Mayank_Thakur_Technical_Lead_CV.pdf" download>Download CV ↓</a>
-            <a className="underlink" href="#contact">Discuss a project ↗</a>
+            <a className="button primary" href="/careers">For recruiters ↗</a>
+            <a className="button secondary" href="/work-with-me">For clients ↗</a>
+            <a className="underlink" href="/Mayank_Thakur_Technical_Lead_CV.pdf" download>Download CV ↓</a>
           </div>
           <div className="hero-meta"><span>NEW DELHI, INDIA · AVAILABLE FOR INTERNATIONAL OPPORTUNITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
         </div>
@@ -179,14 +179,14 @@ export default function Home() {
       <section className="projects" id="projects">
         <div className="section-wrap">
           <div className="kicker"><span>03 / SELECTED PROJECTS</span><span>THOUGHT → BUILD → DELIVERY</span></div>
-          <div className="section-heading"><h2>Websites, stores<br /><em>and digital products.</em></h2><p>A selection of client and founder-led work across websites, e-commerce and software products. Descriptions focus on confirmed work without inventing performance results.</p></div>
+          <div className="section-heading"><h2>Websites, stores<br /><em>and digital products.</em></h2><div><p>A selection of client and founder-led work across websites, e-commerce and software products. Descriptions focus on confirmed work without inventing performance results.</p><a className="underlink" href="/case-studies">Explore detailed case studies ↗</a></div></div>
           <div className="project-grid">
             {projects.map((project, index) => (
               <article className="project-card" key={project.name}>
                 <div className="project-top"><span>{String(index + 1).padStart(2, '0')}</span><span>{project.type}</span><span className="project-status">{project.status}</span></div>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
-                <a className="project-view-link" href={project.url} target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
+                <div className="project-actions"><a className="project-view-link" href={project.url} target="_blank" rel="noreferrer">VIEW PROJECT ↗</a><a className="project-view-link" href="/case-studies">CASE STUDIES ↗</a></div>
               </article>
             ))}
           </div>
