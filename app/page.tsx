@@ -7,6 +7,7 @@ const navigation = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'proof', label: 'Proof of work' },
   { id: 'skills', label: 'Skills' },
   { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
@@ -14,7 +15,7 @@ const navigation = [
 
 const projects = [
   { name: 'Devine Tarot Online', type: 'Digital platform · Wellness', status: 'LIVE', description: 'An online tarot experience and digital service platform.', url: 'https://thedivinetarotonline.com/' },
-  { name: 'Kritvia Global Dashboard', type: 'SaaS · Business operations', status: 'PRODUCT', description: 'A founder-led business systems concept bringing CRM, operations and finance into role-based workspaces.', url: 'https://github.com/smayankthakur/Kritvia-Global-Dashboard' },
+  { name: 'Kritvia Global Dashboard', type: 'SaaS · Business operations', status: 'IN DEVELOPMENT', description: 'A founder-led business systems concept bringing CRM, operations and finance into role-based workspaces.', url: 'https://github.com/smayankthakur/Kritvia-Global-Dashboard' },
   { name: 'BabyDocShop', type: 'E-commerce · Ireland', status: 'CLIENT ENGAGEMENT', description: 'Digital operations consulting supporting online commerce, inventory visibility and customer journeys.', url: 'https://babydoc-web.vercel.app/' },
   { name: 'HairDoc', type: 'Healthcare · Website', status: 'LIVE', description: 'A booking-focused healthcare website experience with clear service information and enquiry paths.', url: 'https://hairdoc.in/' },
   { name: 'PreVot Associates', type: 'Professional services', status: 'LIVE', description: 'A credibility-led professional services website focused on clarity and enquiries.', url: 'https://prevotassociates.com/' },
@@ -175,8 +176,46 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section-wrap section proof-section" id="proof">
+        <div className="kicker"><span>04 / PROOF OF WORK</span><span>SHOW THE WORK · STATE THE SCOPE</span></div>
+        <div className="section-heading">
+          <h2>Credibility is<br /><em>built on evidence.</em></h2>
+          <p>Explore public code, working projects and detailed case studies. I aim to be clear about what I built, the role I played and what is still being developed.</p>
+        </div>
+        <div className="proof-grid">
+          <article className="proof-card">
+            <span className="proof-index">01 / ENGINEERING</span>
+            <h3>Public code & product thinking</h3>
+            <p>Review selected repositories and product work to understand implementation choices, technical direction and how I approach building software.</p>
+            <div className="proof-links">
+              <a href="https://github.com/Smayankthakur" target="_blank" rel="noreferrer">Explore GitHub ↗</a>
+              <a href="https://github.com/smayankthakur/Kritvia-Global-Dashboard" target="_blank" rel="noreferrer">Kritvia repository ↗</a>
+            </div>
+          </article>
+          <article className="proof-card">
+            <span className="proof-index">02 / DELIVERY</span>
+            <h3>Live work & case studies</h3>
+            <p>Visit selected websites and read the project case studies for context, responsibilities, approach and the boundaries of each engagement.</p>
+            <div className="proof-links">
+              <a href="/case-studies">Read case studies ↗</a>
+              <a href="#projects">Browse selected projects ↓</a>
+            </div>
+          </article>
+          <article className="proof-card">
+            <span className="proof-index">03 / TRANSPARENCY</span>
+            <h3>Clear scope, honest status</h3>
+            <p>Client engagements, live websites and products in development are labelled separately. I don't present planned features as shipped work or client business results as personal revenue.</p>
+            <div className="proof-links">
+              <a href="/careers">Recruiter information ↗</a>
+              <a href="/work-with-me">How I work with clients ↗</a>
+            </div>
+          </article>
+        </div>
+        <div className="proof-note"><span>MY DELIVERY PRINCIPLE</span><p>Clear requirements. Visible progress. Honest communication. A working handover.</p></div>
+      </section>
+
       <section className="section-wrap section" id="skills">
-        <div className="kicker"><span>04 / EXPERTISE</span><span>CRAFT MEETS CLARITY</span></div>
+        <div className="kicker"><span>05 / EXPERTISE</span><span>CRAFT MEETS CLARITY</span></div>
         <div className="section-heading"><h2>The tools behind<br /><em>the delivery.</em></h2><p>A focused view of the technologies and platforms used across application development, commerce, data and deployment.</p></div>
         <div className="expertise-grid">
           {skills.map((skill, index) => (
@@ -186,7 +225,7 @@ export default function Home() {
       </section>
 
       <section className="section-wrap section journey-section" id="journey">
-        <div className="kicker"><span>05 / THE JOURNEY</span><span>ALWAYS IN PROGRESS</span></div>
+        <div className="kicker"><span>06 / THE JOURNEY</span><span>ALWAYS IN PROGRESS</span></div>
         <h2 className="journey-title">Built through<br /><em>doing the work.</em></h2>
         <p className="journey-intro">A career timeline beginning with CBSE Class 12 completion in 2013, followed by professional roles, freelance engagements and founder milestones.</p>
         <div className="job-grid">
@@ -202,7 +241,7 @@ export default function Home() {
 
       <footer id="contact">
         <div className="section-wrap">
-          <div className="kicker light"><span>06 / CONTACT</span><span>GOOD THINGS START WITH A HELLO</span></div>
+          <div className="kicker light"><span>07 / CONTACT</span><span>GOOD THINGS START WITH A HELLO</span></div>
           <div className="contact-layout">
             <div className="contact-intro">
               <div className="contact-heading-wrap">
