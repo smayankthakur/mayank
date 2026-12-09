@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Selected Case Studies',
-  description: 'Selected work by Mayank Thakur across international e-commerce operations, custom commerce systems and learning products.',
+  description: 'Selected work by Mayank Thakur across international e-commerce operations, founder-led business software and learning technology.',
   alternates: { canonical: '/case-studies' },
   openGraph: {
     title: 'Selected Case Studies | Mayank Thakur',
@@ -43,15 +43,15 @@ const cases = [
     live: 'https://babydoc-web.vercel.app/',
   },
   {
-    id: 'bracelet-by-ammit',
+    id: 'kritvia',
     number: '02',
-    label: 'CUSTOM E-COMMERCE BUILD · LIVE',
-    title: 'Bracelet By Ammit',
-    summary: 'A trilingual made-to-order commerce experience with a payment-to-fulfilment workflow.',
-    period: 'LIVE PROJECT',
-    role: 'Full-stack website and workflow development',
-    context: 'The product experience needed to connect purpose-led bracelet discovery with a clear purchase flow, payment confirmation, customer details and a practical back office.',
-    challenge: 'A standard product checkout did not capture the full service journey. The flow needed to collect a small amount of information before payment, gather fulfilment details after payment and keep the order readable for the team.',
+    label: 'FOUNDER-LED BUSINESS SOFTWARE · PRODUCT',
+    title: 'Kritvia Global Dashboard',
+    summary: 'An execution-first business dashboard concept bringing CRM, operations and finance into one role-based system.',
+    period: 'PRODUCT DEVELOPMENT',
+    role: 'Founder · Product direction and application development',
+    context: 'Kritvia is positioned as a business workspace that helps teams move from fragmented company information to visible work, accountable execution and clearer decisions.',
+    challenge: 'Different business functions need role-appropriate views without losing a shared understanding of priorities, operations and financial signals.',
     work: [
       'Built a Next.js storefront with English, Hindi and Hinglish experiences and purpose-specific product pages.',
       'Implemented a two-step order journey: name and WhatsApp number first, then payment; additional birth and delivery details are collected after payment.',
@@ -65,30 +65,30 @@ const cases = [
       ['Order data', 'Post-payment customer details and order status are managed through the application data layer.'],
       ['Operations', 'Admin order board connects reading, fulfilment, shipping labels/tracking and customer updates.'],
     ],
-    stack: ['Next.js', 'TypeScript', 'Razorpay', 'PostgreSQL / Neon', 'Resend', 'Vercel Blob', 'WhatsApp integrations'],
-    outcome: 'Delivered a connected commerce workflow: multilingual discovery, verified checkout, post-payment details, admin order handling and shipping/customer notifications. No unverified revenue or conversion metrics are claimed here.',
-    image: 'https://image.thum.io/get/width/1400/crop/850/noanimate/https://bba-xi-ruddy.vercel.app/',
-    imageAlt: 'Bracelet By Ammit project preview image',
-    imageNote: 'Live storefront capture from the public project deployment.',
-    live: 'https://bba-xi-ruddy.vercel.app/',
-    repo: 'https://github.com/Smayankthakur/BBA',
+    stack: ['Business dashboard', 'Role-based access concepts', 'CRM workflows', 'Operations', 'Finance visibility', 'AI-assisted product direction'],
+    outcome: 'The supplied repository describes an execution-first business dashboard unifying CRM, operations and finance with CEO, Ops, Sales, Finance and Admin modes, themes and real-time risk alerts. Confirm individual implemented features before presenting them as production-ready.',
+    image: '',
+    imageAlt: '',
+    imageNote: 'The supplied GitHub repository is private. Request access for source review; verify current release status and approved screenshots before publication.',
+    live: 'https://app.sitelytc.com/',
+    repo: 'https://github.com/smayankthakur/Kritvia-Global-Dashboard',
   },
   {
     id: 'lexi-os',
     number: '03',
     label: 'FOUNDER-LED PRODUCT · IN DEVELOPMENT',
     title: 'Lexi-OS',
-    summary: 'A desktop-style learning workspace that brings curriculum content and learning utilities into one interface.',
+    summary: 'A learning platform exploring curriculum navigation, adaptive practice and a focused student workspace.',
     period: 'IN DEVELOPMENT',
     role: 'Product design and application development',
-    context: 'The product explores a desktop-like learning environment where students can open focused learning tools without jumping between disconnected pages.',
-    challenge: 'Learning content, quick practice and personal notes often live in separate places. The concept is to organise these experiences in one familiar workspace with persistent navigation and clear progress cues.',
+    context: 'Lexi-OS explores a structured learning experience that organises curriculum content and learning activities in one place.',
+    challenge: 'Students need a clearer path from board and grade selection to subjects, chapters, topics and practice without losing context between learning activities.',
     work: [
-      'Built a desktop-style interface with a taskbar, sidebar, global search and draggable/resizable app windows.',
-      'Created a Library app that organises curriculum content by class, subject and chapter.',
-      'Added a Linguistic Terminal for guided English grammar topics and commands.',
-      'Added Focus Pad for Markdown note-taking with local persistence.',
-      'Used a shared state store to coordinate window focus, app state and desktop interactions.',
+      'Developed the public learning experience at the supplied Lexi-OS deployment.',
+      'Defined the product direction around board-aware curriculum navigation and structured topic access.',
+      'Explored adaptive quizzes and school-level insight as part of the wider product roadmap.',
+      'Kept the product status clearly labelled as in development.',
+      'Used the supplied public URL as the product link and did not claim unverified adoption or commercial launch.',
     ],
     architecture: [
       ['Application shell', 'Next.js 14 App Router renders the desktop and shared layout.'],
@@ -96,13 +96,13 @@ const cases = [
       ['State layer', 'Zustand coordinates desktop and app state.'],
       ['Learning apps', 'Library, Linguistic Terminal and Focus Pad run as modular app components.'],
     ],
-    stack: ['Next.js 14', 'React', 'Zustand', 'Framer Motion', 'Tailwind CSS', 'Local storage'],
-    outcome: 'The current public repository documents a working desktop-style learning OS prototype with three integrated apps. It is presented as a product in development, not as a completed commercial launch.',
+    stack: ['Next.js', 'Supabase', 'Curriculum navigation', 'Adaptive quiz concepts', 'Learning analytics concepts'],
+    outcome: 'Lexi-OS is presented as a product in development. Confirm which curriculum, quiz and analytics features are currently usable before describing them as shipped functionality.',
     image: '',
     imageAlt: '',
     imageNote: 'A current product screenshot is not present in the public repository yet. The panel below is a labelled interface map, not a screenshot.',
-    live: '',
-    repo: 'https://github.com/Smayankthakur/LexiOS',
+    live: 'https://lexi-os.vercel.app/',
+    repo: '',
   },
 ];
 
@@ -114,10 +114,10 @@ export default function CaseStudiesPage() {
   return <main className="case-page">
     <header className="case-page-header"><a href="/" className="case-back">← BACK TO PORTFOLIO</a><span>SELECTED WORK / 2026</span></header>
     <section className="case-page-hero">
-      <span className="case-page-eyebrow">MAYANK THAKUR · FULL-STACK DEVELOPER</span>
-      <h1>From the problem<br/>to the <em>working system.</em></h1>
-      <p>Three projects. Three different challenges. A closer look at the context, work delivered and tools used.</p>
-      <div className="case-page-meta"><span>01 — CLIENT OPERATIONS</span><span>02 — COMMERCE ENGINEERING</span><span>03 — PRODUCT BUILDING</span></div>
+      <span className="case-page-eyebrow">MAYANK THAKUR · TECHNICAL FOUNDER</span>
+      <h1>Building products<br/>and <em>business systems.</em></h1>
+      <p>Three different contexts. A closer look at the problem space, my contribution and the capabilities involved.</p>
+      <div className="case-page-meta"><span>01 — CLIENT OPERATIONS</span><span>02 — BUSINESS SOFTWARE</span><span>03 — LEARNING TECHNOLOGY</span></div>
     </section>
     {cases.map((item)=> <section className="case-detail" id={item.id} key={item.id}>
       <div className="case-detail-top"><span>{item.number} / {item.label}</span><span>{item.period}</span></div>
