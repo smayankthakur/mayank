@@ -51,7 +51,14 @@ const expertise = [
  ['Cloud data services','Firebase · Cloud Firestore · Application data services'],
  ['Deployment & communication','Render · Vercel · Resend · Production deployment and email integration']
 ];
-function Reveal({children,delay=0}:{children:ReactNode;delay?:number}) { return <div className="reveal" style={{'--delay':delay+'ms'} as CSSProperties}>{children}</div>; }
+function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }): JSX.Element {
+  const revealStyle = { '--delay': delay + 'ms' } as CSSProperties;
+  return (
+    <div className="reveal" style={revealStyle}>
+      {children}
+    </div>
+  );
+}
 function submitContact(event: FormEvent<HTMLFormElement>, onComplete: () => void) {
  event.preventDefault();
  const data = new FormData(event.currentTarget);
@@ -96,7 +103,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (journeyPaused) return undefined;
+    if (journeyPaused) return;
     const timer = window.setInterval(() => {
       setJourneyIndex((index) => (index + 1) % journeyYears.length);
     }, 5200);
