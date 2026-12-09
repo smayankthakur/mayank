@@ -1688,3 +1688,21 @@ a.button.secondary:hover,button.button.secondary:hover,.button.secondary:hover{
 .contact-cta-row .contact-cta-secondary:hover{
   color:#d7f28e!important;-webkit-text-fill-color:#d7f28e!important;
 }
+
+
+/* Evidence-led trust and credibility section */
+.proof-section{padding-top:105px;padding-bottom:110px}
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:42px}
+.proof-card{display:flex;flex-direction:column;align-items:flex-start;min-height:285px;padding:28px;border:1px solid var(--line);border-radius:8px;background:#f8f7f1;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.proof-card:hover{transform:translateY(-4px);border-color:#9cad79;box-shadow:0 18px 45px #20291b0c}
+.proof-index{font:10px var(--mono);letter-spacing:.1em;color:#6b7f4c}
+.proof-card h3{margin:28px 0 12px;font:700 clamp(20px,2vw,25px)/1.2 var(--display);letter-spacing:-.045em;color:var(--ink)}
+.proof-card p{margin:0;color:#626b5e;font-size:14px;line-height:1.8}
+.proof-links{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:auto;padding-top:24px}
+.proof-links a{font:10px var(--mono);letter-spacing:.025em;color:#344a25;border-bottom:1px solid #9aaf73;padding-bottom:4px}
+.proof-links a:hover{color:#718b36;border-color:#718b36}
+.proof-note{display:flex;align-items:center;gap:35px;margin-top:18px;padding:24px 28px;background:#202820;border-radius:7px;color:#f2f5ed}
+.proof-note>span{flex:0 0 auto;font:10px var(--mono);letter-spacing:.1em;color:var(--lime)}
+.proof-note p{margin:0;font:600 clamp(16px,2vw,22px)/1.45 var(--display);letter-spacing:-.025em}
+@media(max-width:900px){.proof-grid{grid-template-columns:1fr 1fr}.proof-card:last-child{grid-column:1/-1}}
+@media(max-width:650px){.proof-section{padding-top:75px;padding-bottom:75px}.proof-grid{grid-template-columns:1fr}.proof-card:last-child{grid-column:auto}.proof-card{min-height:0;padding:23px}.proof-card h3{margin-top:20px}.proof-links{margin-top:22px}.proof-note{align-items:flex-start;flex-direction:column;gap:10px;padding:21px}}
