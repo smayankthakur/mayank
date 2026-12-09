@@ -54,13 +54,13 @@ export default function CaseStudiesPage() {
     <section className="case-page-hero">
       <span className="case-page-eyebrow">MAYANK THAKUR · TECHNICAL FOUNDER</span>
       <h1>Building products<br/>and <em>business systems.</em></h1>
-      <p>Three different contexts. A closer look at the problem space, my contribution and the capabilities involved.</p>
+      <p>Explore the context, contribution, approach, available evidence and honest project boundaries behind each engagement.</p>
       <div className="case-page-meta"><span>01 — CLIENT OPERATIONS</span><span>02 — BUSINESS SOFTWARE</span><span>03 — LEARNING TECHNOLOGY</span></div>
     </section>
     {cases.map((item) => <section className="case-detail" id={item.id} key={item.id}>
       <div className="case-detail-top"><span>{item.number} / {item.label}</span><span>{item.period}</span></div>
       <div className="case-detail-grid">
-        <div className="case-detail-intro"><h2>{item.title}</h2><p className="case-detail-summary">{item.summary}</p><div className="case-detail-role"><small>ROLE</small><b>{item.role}</b></div><div className="case-detail-links">{item.live && <a href={item.live} target="_blank" rel="noreferrer">OPEN PROJECT ↗</a>}{item.repo && <a href={item.repo} target="_blank" rel="noreferrer">SOURCE REPOSITORY ↗</a>}</div></div>
+        <div className="case-detail-intro"><h2>{item.title}</h2><p className="case-detail-summary">{item.summary}</p><div className="case-detail-role"><small>ROLE</small><b>{item.role}</b></div><div className="case-detail-links">{item.live && <a href={'/case-studies/' + (item.id === 'babydocshop' ? 'babydoc-group' : item.id === 'kritvia' ? 'kritvia-global-dashboard' : 'lexi-os')}>READ CASE STUDY ↗</a>{item.live && <a href={item.live} target="_blank" rel="noreferrer">OPEN PROJECT ↗</a>}}{item.repo && <a href={item.repo} target="_blank" rel="noreferrer">SOURCE REPOSITORY ↗</a>}</div></div>
         <div className="case-detail-media">{item.image ? <img src={item.image} alt={item.title + ' preview'} loading="lazy" decoding="async"/> : <div className="lexi-case-map"><div className="lexi-case-sidebar"><b>KRITVIA</b><span>CEO</span><span>OPERATIONS</span><span>SALES</span><span>FINANCE</span><span>ADMIN</span></div><div className="lexi-case-screen"><div className="lexi-case-top"><i/><i/><i/></div><h3>Business command centre</h3><p>CRM · Operations · Finance</p><div className="lexi-case-windows"><b>ROLE-BASED WORKSPACES</b><b>RISK ALERTS</b><b>DECISION VISIBILITY</b></div></div></div>}<small>{item.note}</small></div>
       </div>
       <div className="case-detail-columns"><article><span>THE CONTEXT</span><p>{item.context}</p></article><article><span>THE CHALLENGE</span><p>{item.challenge}</p></article></div>
