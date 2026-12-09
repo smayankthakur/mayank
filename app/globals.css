@@ -1633,3 +1633,58 @@ footer p,
  .study-visual-operations strong{text-align:center}
  .study-learning-path>div{padding:13px 14px}
 }
+
+
+/* Button contrast: keep labels legible on every portfolio surface. */
+a.button,button.button,.button{
+  color:#172018!important;
+  -webkit-text-fill-color:#172018!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  opacity:1;
+}
+a.button.primary,button.button.primary,.button.primary{
+  background:#202820!important;
+  border:1px solid #202820!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+a.button.primary:hover,button.button.primary:hover,.button.primary:hover{
+  background:#354735!important;
+  border-color:#354735!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+a.button.secondary,button.button.secondary,.button.secondary{
+  background:#e3e9d9!important;
+  border:1px solid #aeb99f!important;
+  color:#1d281d!important;
+  -webkit-text-fill-color:#1d281d!important;
+}
+a.button.secondary:hover,button.button.secondary:hover,.button.secondary:hover{
+  background:#d5e2c4!important;
+  border-color:#718b4d!important;
+  color:#172018!important;
+  -webkit-text-fill-color:#172018!important;
+}
+.lead-form-actions button,.lead-form-actions button.button{
+  background:#c5ed62!important;
+  border:1px solid #c5ed62!important;
+  color:#172014!important;
+  -webkit-text-fill-color:#172014!important;
+  font-weight:700!important;
+}
+.lead-form-actions button:hover:not(:disabled){
+  background:#d5f28a!important;
+  color:#172014!important;
+  -webkit-text-fill-color:#172014!important;
+}
+.contact-cta-row .contact-cta-primary{
+  color:#172014!important;-webkit-text-fill-color:#172014!important;
+}
+.contact-cta-row .contact-cta-secondary{
+  color:#f0f4ed!important;-webkit-text-fill-color:#f0f4ed!important;
+}
+.contact-cta-row .contact-cta-secondary:hover{
+  color:#d7f28e!important;-webkit-text-fill-color:#d7f28e!important;
+}
