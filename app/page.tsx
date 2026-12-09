@@ -27,12 +27,12 @@ const projects = [
 ];
 
 const experience = [
-  { date: '2018 — PRESENT · DIRECTOR / OPERATIONS LEAD SINCE SEP 2021', company: 'Sitelytc Digital Media', monogram: 'S', logoDomain: 'sitelytc.com', role: 'Founder / Director · Operations Lead', details: ['Own end-to-end delivery and operational responsibility for web and digital projects.', 'Build workflows, SOPs and documentation standards to reduce execution errors and rework.', 'Coordinate clients, designers, developers and external vendors.', 'Manage scope, delivery priorities, quality and client communication.'], url: 'https://sitelytc.com/' },
-  { date: 'FEB 2024 — OCT 2025', company: 'The BabyDoc Group · Ireland', monogram: 'BD', logoDomain: 'babydocgroup.ie', role: 'Freelance Digital Operations Consultant', details: ['Supported digital commerce operations and cross-functional delivery.', 'Contributed to inventory optimisation and abandoned-cart/email marketing initiatives.', 'Supported a business processing approximately €80,000 in monthly order value; this is business order value, not personal revenue.'], url: 'https://babydoc-web.vercel.app/' },
-  { date: 'AUG 2023 — FEB 2024', company: 'CuringBusy', monogram: 'CB', logoDomain: 'curingbusy.com', role: 'Freelance Web Developer / Delivery Executive', details: ['Delivered web development work while coordinating requirements, timelines and client communication.', 'Supported execution handoffs and delivery follow-through.'], url: 'https://curingbusy.com/' },
-  { date: 'AUG 2021 — JUL 2023', company: 'Trendzup Media', monogram: 'TM', logoDomain: 'trendzupmediac.com', role: 'Freelance Web Developer', details: ['Built and maintained client websites and e-commerce experiences.', 'Worked with WordPress, Shopify and responsive front-end implementation.'], url: 'https://www.trendzupmediac.com/' },
-  { date: 'FEB 2020 — JUN 2021', company: 'SISDY Estylo Solutions LLP', monogram: 'SE', role: 'Executive Assistant to CEO', details: ['Supported executive coordination, communication, documentation and day-to-day business operations.'] },
-  { date: 'FEB 2017 — AUG 2019', company: 'Daftaar Workspaces', monogram: 'DW', role: 'Community Relations Manager', details: ['Managed community-facing operations, member experience and coordination in a coworking environment.'] },
+  { date: '2018 — PRESENT · DIRECTOR / OPERATIONS LEAD SINCE SEP 2021', company: 'Sitelytc Digital Media', role: 'Founder / Director · Operations Lead', details: ['Own end-to-end delivery and operational responsibility for web and digital projects.', 'Build workflows, SOPs and documentation standards to reduce execution errors and rework.', 'Coordinate clients, designers, developers and external vendors.', 'Manage scope, delivery priorities, quality and client communication.'], url: 'https://sitelytc.com/' },
+  { date: 'FEB 2024 — OCT 2025', company: 'The BabyDoc Group · Ireland', role: 'Freelance Digital Operations Consultant', details: ['Supported digital commerce operations and cross-functional delivery.', 'Contributed to inventory optimisation and abandoned-cart/email marketing initiatives.', 'Supported a business processing approximately €80,000 in monthly order value; this is business order value, not personal revenue.'], url: 'https://babydoc-web.vercel.app/' },
+  { date: 'AUG 2023 — FEB 2024', company: 'CuringBusy', role: 'Freelance Web Developer / Delivery Executive', details: ['Delivered web development work while coordinating requirements, timelines and client communication.', 'Supported execution handoffs and delivery follow-through.'], url: 'https://curingbusy.com/' },
+  { date: 'AUG 2021 — JUL 2023', company: 'Trendzup Media', role: 'Freelance Web Developer', details: ['Built and maintained client websites and e-commerce experiences.', 'Worked with WordPress, Shopify and responsive front-end implementation.'], url: 'https://www.trendzupmediac.com/' },
+  { date: 'FEB 2020 — JUN 2021', company: 'SISDY Estylo Solutions LLP', role: 'Executive Assistant to CEO', details: ['Supported executive coordination, communication, documentation and day-to-day business operations.'] },
+  { date: 'FEB 2017 — AUG 2019', company: 'Daftaar Workspaces', role: 'Community Relations Manager', details: ['Managed community-facing operations, member experience and coordination in a coworking environment.'] },
 ];
 
 const skills = [
@@ -147,10 +147,7 @@ export default function Home() {
           <div className="job-grid">
             {experience.map((job, index) => (
               <article className="job-card" key={job.company}>
-                <div className="job-card-top"><small>{job.date}</small><span className="job-company-mark" aria-label={job.company + ' logo'}>
-                  {job.logoDomain ? <img src={`https://www.google.com/s2/favicons?domain=${job.logoDomain}&sz=128`} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} /> : null}
-                  <span>{job.monogram}</span>
-                </span></div>
+                <div className="job-card-top"><small>{job.date}</small></div>
                 <h3>{job.company}</h3>
                 <b>{job.role}</b>
                 <ul>{job.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
