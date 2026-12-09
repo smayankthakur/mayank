@@ -1537,3 +1537,16 @@ footer p,
  .hero-intro,.split p:not(.large),.section-heading>p,.job-card li,.project-card p,
  .case-study-copy p,.expertise-grid p,.journey-intro,.roadmap-milestone p{font-size:15px!important}
 }
+
+
+/* Readability fix: roadmap/task cards keep high-contrast text on their dark surface. */
+.roadmap-card{background:#202a23!important;color:#f5f7ef!important}
+.roadmap-card .roadmap-milestone h3{color:#f5f7ef!important}
+.roadmap-card .roadmap-milestone strong{color:#dce9c8!important}
+.roadmap-card .roadmap-milestone p{color:#e2e9df!important;font-size:15px!important;line-height:1.8!important}
+.roadmap-card .roadmap-card-meta small{color:#d1d9ce!important}
+.roadmap-card .roadmap-card-year small{color:#d1d9ce!important}
+.client-strip-logo{text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.client-strip-logo:hover{transform:translateY(-3px);border-color:#8aa64e}
+.client-strip-logo:focus-visible{outline:2px solid #6d873b;outline-offset:3px}
+@media(max-width:650px){.roadmap-card .roadmap-milestone p{font-size:14px!important}}
