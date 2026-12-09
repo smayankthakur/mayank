@@ -59,7 +59,7 @@ function submitContact(event: FormEvent<HTMLFormElement>, onComplete: () => void
  const email = String(data.get('email') || '').trim();
  const phone = String(data.get('phone') || '').trim();
  const message = String(data.get('message') || '').trim();
- const text = ['Hello Mayank, I found your portfolio and would like to connect.', '', 'Name: ' + name, 'Email: ' + email, 'Phone: ' + (phone || 'Not provided'), '', 'Message:', message].join('\\n');
+ const text = ['Hello Mayank, I found your portfolio and would like to connect.', '', 'Name: ' + name, 'Email: ' + email, 'Phone: ' + (phone || 'Not provided'), '', 'Message:', message].join('\n');
  window.open('https://wa.me/917291849403?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
  onComplete();
 }
@@ -87,7 +87,8 @@ export default function Home() {
   return () => window.clearInterval(timer);
  }, [journeyPaused]);
  const close = () => setMenu(false);
- return (\n  <main><a className="skip-link" href="#about">Skip to content</a>
+ return (
+  <main><a className="skip-link" href="#about">Skip to content</a>
   <div className="scroll-progress" style={{width:progress+'%'}}/>
   <header className="header"><div className="header-inner"><a className="brand" href="#self">M<span>.</span>T<span className="slash">/</span></a><button className="menu-button" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="primary-navigation">{menu?'✕':'☰'}</button><nav id="primary-navigation" className={menu?'nav-menu open':'nav-menu'}>{nav.map(n=><a key={n.id} className={active===n.id?'active':''} href={'#'+n.id} onClick={close}>{n.label}</a>)}</nav></div></header>
   <section className="hero section-wrap" id="self"><div className="hero-copy"><span className="eyebrow"><i/> TECHNICAL FOUNDER · FULL-STACK ENGINEERING · PRODUCT DELIVERY</span><p className="micro">TECHNICAL FOUNDER / MAYANK THAKUR</p><h1><span className="hero-title-line">Technical Founder</span><br/><em className="hero-title-line">Full-Stack Developer</em><span className="accent">.</span></h1><p className="hero-intro">I build digital products, business platforms and web experiences — combining hands-on engineering with product thinking and founder-level delivery ownership. Through Sitelytc and Kritvia, I work across client projects and product development, from the first requirements to a working release.</p><div className="hero-actions"><a className="button primary" href="#case-studies" data-track="case-studies">Explore case studies ↘</a><a className="button secondary cv-download" href="/Mayank_Thakur_Technical_Lead_CV.pdf" download="Mayank_Thakur_Technical_Lead_CV.pdf" target="_blank" rel="noreferrer">Download CV ↓</a><a className="underlink" href="#contact" data-track="contact">Discuss a project ↗</a></div><div className="hero-meta"><span>NEW DELHI, INDIA · DIGITAL DELIVERY</span><span>SCROLL TO EXPLORE ↓</span></div></div><div className="hero-art"><div className="portrait"><Image src="/images/mayank-founder.png" alt="Mayank Thakur profile portrait" fill priority sizes="(max-width: 760px) 80vw, 390px"/><div className="portrait-label"><small>THE PERSON BEHIND THE PIXELS</small><b>Mayank Thakur</b></div></div><div className="orbit one"/><div className="orbit two"/><div className="float-card">✳ Ideas into impact</div><div className="float-card second">Currently building <b>AI × Web</b></div></div></section>
