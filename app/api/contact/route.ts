@@ -68,8 +68,9 @@ export async function POST(request: Request) {
     const budget = clean(body.budget, 80);
     const timeline = clean(body.timeline, 80);
     const message = clean(body.message, 5000);
+    const consent = clean(body.consent, 10);
 
-    if (!['career', 'client'].includes(kind) || name.length < 2 ||
+    if (!['career', 'client'].includes(kind) || consent !== 'on' || name.length < 2 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
       return NextResponse.json({ error: 'Please provide a valid name, email and message.' }, { status: 400 });
     }
