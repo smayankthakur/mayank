@@ -99,7 +99,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-function ProjectVisual({ type, title }: { type: CaseStudy['visual']; title: string }) {
+function ProjectVisual({ type }: { type: CaseStudy['visual'] }) {
   if (type === 'operations') return (
     <div className="study-visual study-visual-operations" role="img" aria-label="Editorial illustration representing digital operations consulting">
       <span className="study-visual-label">ENGAGEMENT CONTEXT</span>
@@ -138,7 +138,7 @@ export default function CaseStudyDetail({ params }: { params: { slug: string } }
         <p>{item.summary}</p>
         <div className="study-meta"><span><small>ROLE</small>{item.role}</span><span><small>PERIOD</small>{item.period}</span><span><small>STATUS</small>{item.status}</span></div>
       </section>
-      <section className="study-visual-wrap"><ProjectVisual type={item.visual} title={item.title}/></section>
+      <section className="study-visual-wrap"><ProjectVisual type={item.visual}/></section>
       <section className="case-detail study-detail-section">
         <div className="case-detail-columns">
           <article><span>01 / CONTEXT</span><p>{item.context}</p></article>
