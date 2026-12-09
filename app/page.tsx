@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { FormEvent } from 'react';
+import { EnquiryForm } from './components/EnquiryForm';
 
 const navigation = [
   { id: 'about', label: 'About' },
@@ -55,26 +55,6 @@ const milestones = [
   ['2026', 'Building products and digital systems', 'Sitelytc · Kritvia'],
 ];
 
-function handleContact(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const name = String(form.get('name') || '').trim();
-  const email = String(form.get('email') || '').trim();
-  const message = String(form.get('message') || '').trim();
-  const phone = String(form.get('phone') || '').trim();
-  const body = [
-    'Hello Mayank, I found your portfolio and would like to connect.',
-    '',
-    'Name: ' + name,
-    'Email: ' + email,
-    'Phone: ' + (phone || 'Not provided'),
-    '',
-    'Message:',
-    message,
-  ].join('\n');
-  window.open('https://wa.me/917291849403?text=' + encodeURIComponent(body), '_blank', 'noopener,noreferrer');
-}
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
@@ -109,6 +89,8 @@ export default function Home() {
             {navigation.map((item) => (
               <a key={item.id} className={activeSection === item.id ? 'active' : ''} href={'#' + item.id} onClick={closeMenu}>{item.label}</a>
             ))}
+            <a href="/careers" onClick={closeMenu}>Careers</a>
+            <a href="/work-with-me" onClick={closeMenu}>Work with me</a>
           </nav>
         </div>
       </header>
@@ -240,16 +222,7 @@ export default function Home() {
                 <a href="https://sitelytc.com/" target="_blank" rel="noreferrer">Sitelytc.com ↗</a>
               </div>
             </div>
-            <form className="portfolio-contact-form" onSubmit={handleContact} aria-label="Project enquiry form">
-              <div className="form-row">
-                <label>Your name<input name="name" type="text" placeholder="Full name" required minLength={2} maxLength={100} /></label>
-                <label>Email address<input name="email" type="email" placeholder="you@example.com" required maxLength={254} /></label>
-              </div>
-              <label>Phone (optional)<input name="phone" type="tel" placeholder="+91 ..." maxLength={30} /></label>
-              <label>Your message<textarea name="message" placeholder="Tell me about the role, product or problem..." rows={5} required minLength={10} maxLength={5000} /></label>
-              <div className="form-submit-row"><button className="button primary" type="submit">Continue in WhatsApp ↗</button></div>
-              <p className="contact-privacy-note">Your message is prepared in WhatsApp. You can review or edit it before sending; nothing is sent automatically from this website.</p>
-            </form>
+            <EnquiryForm kind='client' />
           </div>
           <div className="footer-bottom">
             <a className="brand" href="#top">M<span>.</span>T<span className="slash">/</span></a>
