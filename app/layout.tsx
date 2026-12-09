@@ -9,8 +9,8 @@ const personSchema = {
   '@type': 'Person',
   name: 'Mayank Thakur',
   url: siteUrl,
-  jobTitle: 'Full-Stack Developer',
-  description: 'Full-stack developer building web applications, e-commerce systems and digital products.',
+  jobTitle: 'Technical Founder and Full-Stack Developer',
+  description: 'Technical founder and full-stack developer building web applications, business systems and digital products through Sitelytc and Kritvia.',
   email: 'mailto:smayankthakur25@gmail.com',
   telephone: '+91-7291849403',
   sameAs: ['https://github.com/Smayankthakur', 'https://www.linkedin.com/in/mayank-thakur-438101138/'],
@@ -20,7 +20,7 @@ const personSchema = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Full-Stack Developer | Mayank Thakur',
+    default: 'Technical Founder & Full-Stack Developer | Mayank Thakur',
     template: '%s | Mayank Thakur',
   },
   description: 'Mayank Thakur is a Full-Stack Developer building web applications, e-commerce platforms and digital products with Next.js, Node.js, WordPress, Shopify, Supabase PostgreSQL and Firebase Firestore.',
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: siteUrl,
-    siteName: 'Full-Stack Developer | Mayank Thakur',
+    siteName: 'Mayank Thakur — Technical Founder & Full-Stack Developer',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Mayank Thakur — Full-Stack Developer & Product Builder' }],
-    title: 'Full-Stack Developer | Mayank Thakur',
+    title: 'Technical Founder & Full-Stack Developer | Mayank Thakur',
     description: 'Full-stack web development, e-commerce, backend integrations and production delivery.',
   },
   twitter: {
