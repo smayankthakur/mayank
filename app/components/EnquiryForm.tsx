@@ -1,6 +1,7 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 
 type EnquiryKind = 'career' | 'client';
 
@@ -49,6 +50,7 @@ export function EnquiryForm({ kind }: { kind: EnquiryKind }) {
       <label>Phone (optional)<input name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder="+91 ..." /></label>
       <label>{career ? 'Tell me about the opportunity' : 'Tell me about your project'}<textarea name="message" required minLength={10} maxLength={5000} rows={5} placeholder={career ? 'Role, responsibilities, location and next steps...' : 'What are you looking to build, improve or solve?'} /></label>
       <label className="lead-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      <label className="lead-consent"><input type="checkbox" name="consent" required /> I agree that my details may be used to respond to this enquiry. See the <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</label>
       <div className="lead-form-actions">
         <button className="button primary" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : career ? 'Send hiring enquiry ↗' : 'Send project enquiry ↗'}</button>
         <span role="status" aria-live="polite">{status === 'success' ? 'Thanks — your enquiry has been sent.' : status === 'error' ? error : 'Your details are only used to respond to this enquiry.'}</span>
