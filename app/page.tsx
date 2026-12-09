@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import type { CSSProperties, FormEvent, ReactNode } from 'react';
 import Image from 'next/image';
 
 const nav = [{id:'self',label:'Home'},{id:'about',label:'About'},{id:'work',label:'Experience'},{id:'project',label:'Projects'},{id:'case-studies',label:'Case Studies'},{id:'expertise',label:'Skills'},{id:'journey',label:'Journey'},{id:'contact',label:'Contact'}];
@@ -50,14 +51,14 @@ const expertise = [
  ['Cloud data services','Firebase · Cloud Firestore · Application data services'],
  ['Deployment & communication','Render · Vercel · Resend · Production deployment and email integration']
 ];
-function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}) {return <div className="reveal" style={{'--delay':delay+'ms'} as React.CSSProperties}>{children}</div>}
+function Reveal({children,delay=0}:{children:ReactNode;delay?:number}) { return <div className="reveal" style={{'--delay':delay+'ms'} as CSSProperties}>{children}</div>; }
 export default function Home(){
  const [progress,setProgress]=useState(0),[active,setActive]=useState('self'),[menu,setMenu]=useState(false),[year,setYear]=useState(2026),[journeyIndex,setJourneyIndex]=useState(0),[journeyPaused,setJourneyPaused]=useState(false),[contactStatus,setContactStatus]=useState('idle');
  
  useEffect(()=>{setYear(new Date().getFullYear());const update=()=>{const d=document.documentElement;setProgress(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100);let current='self';nav.forEach(n=>{const el=document.getElementById(n.id);if(el&&el.getBoundingClientRect().top<160)current=n.id});setActive(current);document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight*.9)el.classList.add('visible')})};update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update)},[]);
  useEffect(()=>{if(journeyPaused)return;const timer=window.setInterval(()=>setJourneyIndex(index=>(index+1)%journeyYears.length),5200);return()=>window.clearInterval(timer)},[journeyPaused]);
  const close=()=>setMenu(false);
- const submitContact=(event:React.FormEvent<HTMLFormElement>)=>{event.preventDefault();const form=event.currentTarget;const data=new FormData(form);const name=String(data.get('name')||'').trim();const email=String(data.get('email')||'').trim();const phone=String(data.get('phone')||'').trim();const message=String(data.get('message')||'').trim();const text=['Hello Mayank, I found your portfolio and would like to connect.','','Name: '+name,'Email: '+email,'Phone: '+(phone||'Not provided'),'','Message:',message].join('\n');const url='https://wa.me/917291849403?text='+encodeURIComponent(text);window.open(url,'_blank','noopener,noreferrer');setContactStatus('whatsapp');};
+ function submitContact(event: FormEvent<HTMLFormElement>) { event.preventDefault(); const form = event.currentTarget; const data = new FormData(form); const name = String(data.get('name') || '').trim(); const email = String(data.get('email') || '').trim(); const phone = String(data.get('phone') || '').trim(); const message = String(data.get('message') || '').trim(); const text = ['Hello Mayank, I found your portfolio and would like to connect.', '', 'Name: ' + name, 'Email: ' + email, 'Phone: ' + (phone || 'Not provided'), '', 'Message:', message].join('\n'); const url = 'https://wa.me/917291849403?text=' + encodeURIComponent(text); window.open(url, '_blank', 'noopener,noreferrer'); setContactStatus('whatsapp'); }
  return <main><a className="skip-link" href="#about">Skip to content</a>
   <div className="scroll-progress" style={{width:progress+'%'}}/>
   <header className="header"><div className="header-inner"><a className="brand" href="#self">M<span>.</span>T<span className="slash">/</span></a><button className="menu-button" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="primary-navigation">{menu?'✕':'☰'}</button><nav id="primary-navigation" className={menu?'nav-menu open':'nav-menu'}>{nav.map(n=><a key={n.id} className={active===n.id?'active':''} href={'#'+n.id} onClick={close}>{n.label}</a>)}</nav></div></header>
